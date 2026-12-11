@@ -2,7 +2,7 @@
 <html lang="ru">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://esm.run https://cdn.jsdelivr.net 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; img-src blob: data:; font-src data:; media-src blob:; worker-src blob: 'self' https://cdn.jsdelivr.net; connect-src 'self' https://api.country.is https://esm.run https://cdn.jsdelivr.net https://huggingface.co https://*.huggingface.co https://*.hf.co https://*.xethub.hf.co https://raw.githubusercontent.com https://github.com https://*.githubusercontent.com https://*.jsdelivr.net https://*.huggingface.co https://*.hf.co https://*.amazonaws.com https://*.cloudfront.net; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; img-src blob: data:; font-src data:; media-src blob:; worker-src blob:; connect-src https://api.country.is; object-src 'none'; base-uri 'none'; form-action 'none'">
 <script>
 // Start the country lookup while the page and its bundled decoders are loading.
 const browserLanguage = (navigator.languages?.length ? navigator.languages : [navigator.language])
@@ -83,7 +83,7 @@ const pageLanguage = lookupLanguage();
 <div class="box">
 <label for="input">Текст подсказки</label>
 <p class="sub">Не знаешь шифр? Вставь подсказку или выбери пример ниже.</p>
-<div style="display:grid;grid-template-columns:minmax(0,1fr);gap:0;border:1px solid var(--line,#414b37);border-radius:10px;overflow:hidden"><textarea id="input" maxlength="24000" spellcheck="false" placeholder="Например, 01001000 01001001" style="width:100%;min-height:90px;height:90px;margin:0;border:0;border-radius:0;resize:vertical"></textarea><textarea id="ai-output" readonly aria-label="Qwen" placeholder="Qwen…" style="width:100%;min-height:90px;height:90px;margin:0;border:0;border-top:1px solid var(--line,#414b37);border-radius:0;resize:vertical;min-width:0"></textarea></div>
+<textarea id="input" maxlength="24000" spellcheck="false" placeholder="Например, 01001000 01001001"></textarea>
 <div class="row"><button class="primary" id="run">Расшифровать</button><button id="clear">Очистить</button><label class="inline-check"><input type="checkbox" id="chain-toggle" aria-controls="chain-panel"> <span>Автоматические цепочки</span></label><label>Ключ <input id="key" maxlength="128" placeholder="Для Виженера, XOR…"></label></div>
 <div class="row media-controls"><span class="sub">Примеры</span><button data-example="01001000 01001001">Двоичный</button><button data-example="... --- ...">Морзе</button><button data-example="0J/RgNC40LLQtdGC">Base64</button><button data-example="LXFOPVEFRNHR" data-key="LEMON">Виженер</button>
 <button type="button" data-example="1 2&#10;3 4">Матрицы</button>
@@ -19207,20 +19207,4 @@ window.addEventListener('pagehide',()=>stopDisplayCapture());
 
 });
 </script>
-
-<script>
-(async()=>{
-const input=document.getElementById('input'), output=document.getElementById('ai-output'), results=document.getElementById('results');
-let engine,timer,busy=false,last='',error='',progress='Qwen: завантаження…';
-output.value=progress;
-const ready=(async()=>{try{
-const mobile=/Android|iPhone|iPad/i.test(navigator.userAgent);
-if(navigator.gpu){try{const m=await import('https://esm.run/@mlc-ai/web-llm');const model=m.prebuiltAppConfig.model_list.find(x=>/^Qwen3-0\.6B.*q4/i.test(x.model_id));if(!model)throw Error('Model unavailable');engine=await Promise.race([m.CreateMLCEngine(model.model_id,{appConfig:{...m.prebuiltAppConfig,useIndexedDBCache:true},initProgressCallback:r=>{progress='Qwen: '+r.text;output.value=progress}}),new Promise((_,reject)=>setTimeout(()=>reject(Error('WebGPU loading timeout')),120000))]);}catch(e){console.warn('WebGPU initialization failed',e);output.value='WebGPU: '+e.message+'; CPU fallback…'}}
-if(!engine){output.value='Qwen: CPU / WASM…';const t=await import('https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.7.2');t.env.allowLocalModels=false;t.env.backends.onnx.wasm.numThreads=1;t.env.backends.onnx.wasm.proxy=false;const pipe=await t.pipeline('text-generation','onnx-community/Qwen3-0.6B-ONNX',{device:'wasm',dtype:'q4',progress_callback:r=>{if(r.status==='progress')output.value='Qwen CPU: '+(r.file||'')+' '+Math.round(r.progress||0)+'%'}});engine={chat:{completions:{create:async({messages,max_tokens})=>{const result=await pipe(messages,{max_new_tokens:Math.min(max_tokens,256),do_sample:false,return_full_text:false});const generated=result[0]?.generated_text;const answer=Array.isArray(generated)?generated.at(-1)?.content:String(generated||'');return (async function*(){yield {choices:[{delta:{content:answer}}]}})()}}}};}
-output.value='Qwen: готовий';
-}catch(e){error=e.message;output.value='Qwen: '+error}})();
-function schedule(){clearTimeout(timer);timer=setTimeout(analyze,1000)}
-async function analyze(){if(busy)return;const q=input.value.trim();if(!q){last='';return}const context=(results.innerText+'\n'+document.getElementById('chain-results').innerText).slice(0,5000);const signature=q+'\n'+context;if(signature===last)return;busy=true;try{await ready;if(input.value.trim()!==q)return;if(!engine)throw Error(error);output.value='Qwen: аналізую…';let answer='';const stream=await engine.chat.completions.create({messages:[{role:'system',content:'Analyze puzzle clues and classical ciphers. Distinguish facts from guesses. Answer concisely in '+document.documentElement.lang+'. /no_think'},{role:'user',content:'Clue: '+q.slice(0,4000)+'\nDecoder results: '+context+'\n/no_think'}],max_tokens:600,temperature:0.4,stream:true});for await(const chunk of stream){answer+=chunk.choices[0]?.delta?.content||'';if(input.value.trim()===q)output.value=answer||'Qwen: аналізую…'}if(!answer)output.value='Qwen: модель повернула порожню відповідь';last=signature;}catch(e){output.value='Qwen: '+e.message}finally{busy=false;if(input.value.trim()!==q)schedule()}}
-input.addEventListener('input',schedule);document.getElementById('run').addEventListener('click',()=>{last='';schedule()});document.getElementById('chain-toggle').addEventListener('change',schedule);document.getElementById('clear').addEventListener('click',()=>{last='';output.value=engine?'Qwen: готовий':error||progress});document.querySelectorAll('[data-example]').forEach(b=>b.addEventListener('click',schedule));await ready;if(input.value.trim())schedule();
-})();
-</script></html>
+</html>
