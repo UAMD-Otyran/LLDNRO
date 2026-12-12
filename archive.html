@@ -1,0 +1,128 @@
+<!doctype html><html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Справа № 07 • Архів туману</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 35%,#33433f,#172725 68%,#101c1b);color:#292920;font-family:Georgia,'Times New Roman',serif;--red:#983826;--ink:#292920;--mono:'Courier New',monospace}
+body:after,.paper:after{content:"";position:absolute;inset:0;pointer-events:none;background:url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' width='160' height='160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.72' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath filter='url(%23n)' opacity='.38' d='M0 0h160v160H0z'/%3E%3C/svg%3E");mix-blend-mode:multiply}body:after{position:fixed;z-index:10;opacity:.55}
+button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none;padding:0}button:hover{filter:brightness(1.25)}button:focus-visible,input:focus-visible{outline:2px solid #c68141;outline-offset:4px}
+main{max-width:1140px;width:92%;margin:auto;padding:clamp(18px,5vh,62px) 0}
+header,footer,.line,.tools,form,.brand,.chapters{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header,footer,.mono,label,.tools,button,.stamp,.caption,.tag{font:700 12px var(--mono);letter-spacing:1.4px;text-transform:uppercase}
+header,footer{color:#e8ddbc}header{margin:0 4px 30px}.brand{font-size:15px;letter-spacing:2.8px}.brand svg{width:36px;height:36px}
+#book{border:1px solid #9eaa9577;padding:11px 15px;border-radius:3px}
+.folder{position:relative;padding:12px;background:#92704a;border-radius:4px 8px 7px 5px;box-shadow:0 23px 44px #010a09a8,inset 0 0 0 2px #b08c5f}
+.folder:before{content:'';position:absolute;top:-16px;left:16px;border-radius:6px 12px 0 0;background:#a88658;width:24%;height:22px;transform:skew(26deg)}
+.paper{position:relative;display:grid;grid-template-columns:48% 52%;background:#f4e8c9;box-shadow:0 3px #b6a47e,0 6px #e4d5ae,0 7px 6px #292114;border-radius:2px}
+.left,.right{padding:clamp(26px,4vw,56px);position:relative;min-width:0;display:flex;flex-direction:column}
+.left{background:linear-gradient(90deg,#e7d7b3,#eee1bf 85%,#c9b993 98%,#918465);border-right:1px solid #8e7b55}
+.right{background:linear-gradient(90deg,#b8ab89,#eadfbe 4%,#f5ebd2 16%,#f3e6c6);min-height:clamp(510px,66vh,630px)}
+.rings{position:absolute;left:48%;top:13%;height:74%;width:0;display:flex;flex-direction:column;justify-content:space-between;z-index:2}
+.rings i{width:33px;height:8px;position:relative;left:-16px;border-radius:6px;background:linear-gradient(#403f33,#d9d4b5 35%,#797464 62%,#31352e);box-shadow:0 3px 3px #241a0b77}
+.rings i:before,.rings i:after{content:'';position:absolute;top:-2px;left:-3px;background:#433d2d;border-radius:50%;width:12px;height:12px;z-index:-1;box-shadow:0 1px #fff6df}.rings i:after{left:24px}
+.line{border-bottom:1px solid #51483470;padding-bottom:14px}.mono{color:#6b624d}.red{color:var(--red)}.line .red{font-size:13px}
+#art{flex:1;display:grid;place-items:center;padding:12px 0}#art svg{width:100%;max-height:410px;overflow:visible;display:block}
+.caption{text-align:center;line-height:1.55;font-size:11px;color:#625a43}.stamp{border:3px double var(--red);color:var(--red);transform:rotate(-6deg);padding:5px 9px;opacity:.86}
+.chapters{gap:5px}.chapters i{height:5px;width:17px;background:#d2c4a1}.chapters .done{background:#425747}.chapters .here{background:#a23926}
+h1{font-weight:normal;font-size:clamp(33px,3.75vw,51px);line-height:1.06;margin:30px 0 16px;letter-spacing:-1.5px}
+#story{font:italic 17px/1.45 Georgia;color:#695c46;margin:0 0 21px}
+#riddle{font-size:clamp(19px,1.75vw,23px);line-height:1.48;margin:0 0 28px;white-space:pre-line}
+#answerBox{margin-top:auto}label{color:#78674f;display:block;margin-bottom:10px}form{gap:0}input{width:100%;min-width:0;padding:12px 13px;background:#fffae977;border:1px solid #9a8967;border-right:0;border-radius:2px 0 0 2px;height:49px;font:18px var(--mono);outline:none}
+#submit,#again{background:#863423;color:#fff2d3;height:49px;padding:0 19px;white-space:nowrap;border-radius:0 2px 2px 0}
+#msg{font:16px/1.4 Georgia;min-height:26px;margin:10px 0 4px;color:var(--red)}
+.tools{border-top:1px solid #bbaa87;padding-top:16px;color:#725a3b}.tools button{letter-spacing:1px}.tools button:hover{color:#7e281d}
+footer{margin:26px 4px 0;color:#b4b9a7;font-size:10px}dialog{color:var(--ink);background:#f2e5c5;max-width:min(440px,92vw);width:100%;border:5px double #94774d;padding:24px;box-shadow:0 20px 60px #0008}dialog::backdrop{background:#071716bc}dialog p{line-height:1.5}dialog button{padding:9px;color:var(--red)}.entry{display:flex;justify-content:space-between;border-bottom:1px dashed #9d8969;padding:12px 0;font:15px var(--mono)}[hidden]{display:none!important}
+@media(max-width:790px){main{max-width:540px;width:95%;padding-top:16px}.brand{font-size:11px;letter-spacing:1px;gap:6px}.brand svg{width:26px}header{margin-bottom:23px}#book{font-size:10px;padding:10px}.folder{padding:7px}.paper{display:block}.rings{display:none}.left,.right{background:linear-gradient(105deg,#ebe0c1,#f7edcf);padding:18px 22px;min-height:0}.left{border:0;border-bottom:1px dashed #95825e;padding-bottom:12px}.left .line{padding-bottom:8px}.stamp,.mono,.line .red{font-size:10px}.caption{font-size:9px}#art{padding:3px}#art svg{max-height:clamp(175px,28vh,250px)}#art.detail svg{max-height:300px}.right .line{padding-bottom:10px}h1{margin:16px 0 10px;font-size:32px}#story{font-size:15px;margin-bottom:12px}#riddle{font-size:18px;margin-bottom:18px}#submit{font-size:11px;padding:0 12px}footer{letter-spacing:.5px;font-size:9px}.tools button{font-size:11px}input{font-size:16px}}
+</style></head><body><main>
+<header><div class="brand"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="20" cy="20" r="18"/><path d="M5 20Q20 1 35 20Q20 39 5 20ZM20 2v7m0 22v7"/><circle cx="20" cy="20" r="7"/><circle cx="20" cy="20" r="3" fill="currentColor"/></svg>Архів туману</div><button id="book">☷ Журнал <span id="count"></span></button></header>
+<div class="folder"><div class="paper"><section class="left"><div class="line"><span class="mono" id="fig"></span><span class="stamp">Таємно</span></div><div id="art"></div><div id="caption" class="caption"></div></section>
+<div class="rings"><i></i><i></i><i></i><i></i></div>
+<section class="right"><div class="line"><span class="mono red" id="page"></span><div class="chapters" id="dots"></div></div>
+<h1 id="title"></h1><p id="story"></p><div id="riddle"></div>
+<div id="answerBox"><label for="ans" id="label">Твоя відповідь</label><form id="form"><input id="ans" required maxlength="60" placeholder="Введи слово" autocomplete="off" spellcheck="false"><button id="submit">Перевірити →</button></form>
+<div id="msg" role="status"></div><div class="tools"><button id="hint">✧ Підказка</button><button id="help">Як грати?</button></div></div>
+<button hidden id="again">Почати спочатку</button></section></div></div>
+<footer><span>Бюро дивних явищ • 1937</span><span id="saving">Прогрес зберігається</span></footer>
+</main><dialog id="modal"><div class="line"><b id="modalTitle" class="mono"></b><button id="close" aria-label="Закрити">✕</button></div><div id="body"></div></dialog>
+<script>
+const $=id=>document.getElementById(id),ink='#302e21',red='#993827',paper='#eee0bf'
+const txt=(x,y,s,size=19,col=ink,extra='')=>'<text text-anchor="middle" x="'+x+'" y="'+y+'" font-size="'+size+'" fill="'+col+'" stroke="none" '+extra+'>'+s+'</text>'
+const repeat=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('')
+function beetle(){
+let half='<g stroke-linecap="round" stroke-linejoin="round">'+
+'<path stroke-width="3" d="M-10-94Q-45-124-47-147L-67-158"/><ellipse cx="-69" cy="-160" rx="7" ry="4" transform="rotate(32 -69 -160)" fill="'+ink+'"/>'+
+['-31,-41 -74,-78 -81,-123 -100,-139','-39,-4 -99,-23 -132,13 -149,12','-40,46 -92,84 -112,136 -136,149'].map((s,i)=>{
+let pts=s.split(' ').map(p=>p.split(',').map(Number)),[a,b,c,d]=pts
+return '<polyline points="'+s+'" stroke-width="4"/><path stroke-width="13" d="M'+a+'L'+b+'"/><path stroke="#aca383" stroke-width="2" d="M'+a+'L'+b+'"/><path stroke-width="7" d="M'+b+'L'+c+'"/>'+repeat(8,j=>'<path stroke-width="1.6" d="M'+(b[0]+(c[0]-b[0])*j/8)+' '+(b[1]+(c[1]-b[1])*j/8)+'l-8 '+(i?-4:3)+'"/>')+'<path d="M'+d+'l-6 -5m6 5l-6 4" stroke-width="2"/>'
+}).join('')+
+'<path fill="'+ink+'" d="M0-116Q-30-121-29-84L0-68M0-90Q-42-91-46-43L0-32M0-42C-77-65-79 94 0 121Z"/>'+
+'<path fill="url(#hatch)" stroke="#ddcc9e" d="M-3-35C-63-52-74 87-3 115Z M-4-84Q-34-81-40-49L-3-43Z"/>'+
+repeat(10,i=>'<path stroke="'+(i%2?'#d8c395':'#131912')+'" stroke-width="'+(i%2?1.2:3)+'" d="M'+(-4-3*i)+' -33 Q'+(-4-7*i)+' 40 -4 '+(113-i*3)+'"/>')+
+repeat(6,i=>'<path stroke="#cfbd93" d="M-5 '+(-83+i*6)+'q-20 0 -29 10"/>')+
+'<ellipse cx="-21" cy="-98" rx="5" ry="9" fill="#cabb92"/><circle cx="-22" cy="-99" r="3" fill="'+ink+'"/><path stroke-width="4" d="M-16-110q-8-12 9-22l-3 12"/></g>'
+return '<g transform="translate(197 182) rotate(-12)"><g opacity=".16" transform="translate(26 19)"><ellipse rx="61" ry="102" fill="'+ink+'"/>'+half+'<g transform="scale(-1 1)">'+half+'</g></g>'+half+'<g transform="scale(-1 1)">'+half+'</g></g>'+
+'<path d="M253 133L318 69h52M158 230l-58 64H29" stroke="'+red+'"/><circle cx="253" cy="133" r="4" fill="'+red+'"/><circle cx="158" cy="230" r="4" fill="'+red+'"/>'+txt(345,62,'A. 1',15,red)+txt(58,287,'B. 2',15,red)+
+repeat(31,i=>'<path d="M'+(124+5*i)+' 335v-'+(i%5?5:12)+'"/>')+'<path d="M124 335h150"/>'
+}
+function evidence(i){
+let a=[
+()=>beetle(),
+()=>'<ellipse cx="200" cy="171" rx="149" ry="157" stroke-width="6"/><ellipse cx="200" cy="171" rx="140" ry="148" stroke-width="2"/><ellipse cx="200" cy="171" rx="133" ry="141" fill="#cbd4c9"/><path stroke="#fffbe5" stroke-width="12" opacity=".5" d="M98 151L183 54M120 160l91-104M215 283l85-98"/><g transform="translate(400 0) scale(-1 1)">'+['Слів не знаю.','Але рух губ','повторюю точно.','Хто я?'].map((t,j)=>txt(200,121+36*j,t,20,ink,'font-weight="bold"')).join('')+'</g>',
+()=>'<g transform="rotate(-4 200 175)"><rect x="39" y="23" width="322" height="299" fill="#f9efce"/>'+repeat(13,k=>'<path stroke="#b0ae94" d="M40 '+(49+k*21)+'h320"/>')+'<path d="M66 24v297" stroke="#b3765c"/>'+['Коли впав туман,','Ліхтарі згасли.','Юрба розійшлася.','Час завмер.'].map((s,j)=>txt(200,109+j*42,s,23,ink,'font-style="italic"')).join('')+txt(268,299,'Д-р М.',18,red)+'</g>',
+()=>'<rect x="4" y="21" width="392" height="310" rx="5" fill="#f6eaca"/>'+['682','614','206','738','780'].map((s,j)=>'<g transform="translate(16 '+(43+57*j)+')">'+[...s].map((c,k)=>'<rect x="'+k*31+'" width="28" height="38" rx="3" fill="#39443a"/>'+txt(k*31+14,28,c,25,paper)).join('')+txt(236,24,['1 на своєму місці','1 на чужому місці','2 на чужих місцях','Жодної правильної','1 на чужому місці'][j],17)+'</g>').join(''),
+()=>'<g transform="rotate(-3 200 170)"><rect x="20" y="47" width="360" height="247" fill="#f8eccd"/><path d="M20 47l180 145L380 47M20 294l139-135m221 135L241 159"/><path fill="#eee0bf" d="M20 47l180 145L380 47Z"/>'+[...'РТКЕНВО'].map((s,j)=>{let xx=54+j*48,yy=221+(j%2)*23;return '<circle cx="'+xx+'" cy="'+yy+'" r="23" stroke="'+red+'" stroke-width="2"/>'+txt(xx,yy+1,s,21,red)+txt(xx,yy+16,'6715342'[j],14,ink)}).join('')+txt(200,105,'ПОШТА',19,red)+'</g>',
+()=>'<g transform="translate(200 175)">'+repeat(69,j=>{let t=Math.round((Math.sin(j*7.13)**2*76+8)*(Math.abs(34-j)/34));return '<path stroke-width="3" stroke="'+(j>24&&j<44?red:ink)+'" d="M'+(j*5-170)+' '+(-t)+'v'+(t*2)+'"/>'})+'<circle r="47" stroke="'+red+'" stroke-width="2"/><path stroke="'+red+'" d="M-130 0H130"/></g>'+txt(200,314,'00 : 00 : 00',19,red),
+()=>'<rect x="32" y="8" width="336" height="334" fill="#f6eac8"/>'+txt(200,45,'АРХІВНИЙ ІНДЕКС',19,red)+['03 / 4','02 / 3','01 / 1','06 / 3','05 / 5','05 / 6'].map((s,j)=>txt(200,92+j*42,s,26,ink,'letter-spacing="5"')).join(''),
+()=>beetle()+'<g transform="rotate(-13 200 210)"><rect x="39" y="174" width="322" height="69" fill="#f6eaca" stroke="'+red+'" stroke-width="4"/>'+txt(200,219,'СПРАВУ ЗАКРИТО',29,red,'font-weight="bold"')+'</g>'
+]
+return '<svg viewBox="0 0 400 350" fill="none" stroke="'+ink+'" stroke-width="1.3" font-family="Courier New, monospace" aria-hidden="true"><defs><pattern id="hatch" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="4" fill="#32372b"/><path d="M0 4L4 0" stroke="#b7aa81" stroke-width="1.5"/></pattern></defs>'+a[i]()+'</svg>'
+}
+const cases=[
+['Слід без слідів','Ентомолог зник. На столі лишився жук під лампою і записка, адресована тобі.','Я маю шість ніг, коли їх шість у нього. Він не зрушив з місця, а я вже переповзла на інший бік столу.\n\nЩо я таке?','Жук під лампою • Зразок A','тінь|тень|тінь жука|тень жука','Уяви, що хтось пересунув лампу.','Я повторюю форму жука й зникаю в темряві.','За тінню на стіні ти помічаєш овальну раму.'],
+['Німий свідок','Під шаром пилу проступають перевернуті рядки.','Мені показують праву руку, а я у відповідь показую ліву.\n\nЯкий предмет залишив це свідчення?','Овальна рама • Напис на склі','дзеркало|зеркало|люстерко|дзеркальце','Прочитай рядки на склі справа наліво.','У ньому ти бачиш власне відображення.','За дзеркалом схована сторінка щоденника.'],
+['Чотири рядки','Запис у щоденнику обривається. На полях дрібним почерком виведено одну фразу.','«Кожен рядок має початок. Разом вони відчинять шухляду».\n\nЩо треба знайти?','Уривок щоденника • Аркуш 12','ключ|ключик','Прочитай запис вертикально.','Візьми першу літеру кожного з чотирьох рядків.','Ключ лежав у корінці щоденника. У шухляді є сейф.'],
+['Сейф у шухляді','Хтось уже пробував підібрати код і записав результати кожної спроби.','У коді три різні цифри. Кожен рядок вказує точну кількість правильних цифр і чи стоять вони на своїх місцях. Решти цифр із цього рядка в коді немає.\n\nЯкий код відкриє сейф?','П’ять спроб • Нуль може бути першим','042|42','Спроба 738 виключає три цифри. Тепер подивись на 780.','У 780 правильний лише нуль. У 206 він теж на чужому місці. Отже, нуль стоїть першим.','За дверцятами лежить лист без адреси.'],
+['Лист без адреси','Сім поштових штемпелів. На кожному по літері й маленькій цифрі.','«Я ніс у собі листа, поки мене не розірвали. Тепер моє ім’я розсипалося на сім частин».\n\nЗбери слово.','Зворотний бік листа • Сім відбитків','конверт|конвертик','Штемпелі поставили в різний час. Цифри підказують порядок.','Почни з К під номером 1, потім знайди О під номером 2.','У конверті ти знаходиш плівку із записом розмови.'],
+['Останній запис','На плівці чути голос доктора. Після запитання він двадцять секунд чекає відповіді.','«Я можу зберігати його годинами. Але щойно вимовлю бодай слово, я його порушу. Про що я говорю?»','Фонограма • Пауза між репліками','мовчання|молчание|тиша|тишина|мовчанку|мовчанка|тишу','Шукай те, що можна порушити власним голосом.','У журналі потрібне слово з восьми літер. Воно починається на М.','За паузою чути шепіт. «День зник з календаря. Поверни його».'],
+['Викреслений день','Усі відповіді вже в журналі. На останній сторінці доктор залишив шість пар чисел.','Перше число в парі вказує на номер запису в журналі. Друге - на позицію літери у відповіді. Рахуй від одиниці.\n\nЯкий день зник?','Шифр доктора • Читай згори вниз','четвер|четверг|у четвер|в четверг','Відкрий журнал. Для шифру використовуй українські слова з нього.','03 / 4 - четверта літера слова КЛЮЧ. Це Ч. Наступна літера - Е.','']
+]
+const key='archivMist.1',pad=n=>String(n).padStart(2,'0')
+let i=0,hints=0,solved=false
+try{let v=Number(localStorage.getItem(key));if(Number.isInteger(v)&&v>=0&&v<=7)i=v}catch{}
+function save(){try{localStorage.setItem(key,i)}catch{$('saving').textContent='Лише на цій вкладці'}}
+function show(){
+ let win=i===7,r=cases[i];solved=false;hints=0
+ $('count').textContent='· '+i+'/7';$('fig').textContent=win?'Архів № 07':'Доказ № '+pad(i+1)
+ $('page').textContent=win?'Розслідування завершено':'Загадка '+pad(i+1)+' / 07'
+ $('dots').innerHTML=repeat(7,j=>'<i class="'+(j<i?'done':j===i?'here':'')+'"></i>')
+ $('art').className=[2,3,4,6].includes(i)?'detail':''
+ $('art').innerHTML=evidence(i)
+ $('caption').textContent=win?'Зразок повернуто до колекції':r[3]
+ $('title').textContent=win?'Четвер повернувся':r[0]
+ $('story').textContent=win?'За вікном розвиднілося. У запиленому кріслі сидів доктор, ніби й не зникав.':r[1]
+ $('riddle').textContent=win?'«Я ж просив вас прийти в четвер», - пробурмотів він.\n\nЖук заворушив лапками. Цього разу його тінь залишилась нерухомою.':r[2]
+ $('answerBox').hidden=win;$('again').hidden=!win
+ $('ans').value='';$('ans').readOnly=false;$('ans').inputMode=i===3?'numeric':'text'
+ $('ans').placeholder=i===3?'Три цифри':'Введи слово'
+ $('label').textContent='Твоя відповідь';$('submit').textContent='Перевірити →';$('hint').hidden=false;$('hint').textContent='✧ Підказка'
+ $('msg').textContent='';$('msg').style.color=''
+}
+const clean=s=>s.toLowerCase().replace(/[^а-яіїєґё0-9a-z]/gi,'').replace(/^(це|это)/,'')
+$('form').onsubmit=e=>{
+ e.preventDefault()
+ if(solved){i++;save();show();window.scrollTo(0,0);return}
+ let r=cases[i]
+ if(!r[4].split('|').some(a=>clean(a)===clean($('ans').value))){
+ $('msg').textContent='Поки не сходиться. Спробуй ще раз.';$('ans').select();return
+ }
+ solved=true;$('ans').value=r[4].split('|')[0].toUpperCase();$('ans').readOnly=true;$('hint').hidden=true
+ $('label').textContent='✓ Розгадано';$('msg').style.color='#335538';$('msg').textContent=r[7]||'У календарі знову сім днів.'
+ $('submit').textContent=i===6?'Фінал →':'Далі →';$('ans').blur();$('count').textContent='· '+(i+1)+'/7'
+ i++;save();i--
+}
+function modal(t,s){$('modalTitle').textContent=t;$('body').innerHTML=s;$('modal').showModal()}
+$('hint').onclick=()=>{hints=Math.min(2,hints+1);modal('Підказка '+hints+' / 2','<p>'+cases[i][4+hints]+'</p>');$('hint').textContent=hints===1?'✧ Ще підказка':'✧ Підказка 2'}
+$('book').onclick=()=>{let n=i+Number(solved);modal('Журнал відповідей',n?repeat(n,j=>'<div class="entry"><span>'+pad(j+1)+'</span><b>'+cases[j][4].split('|')[0].toUpperCase()+'</b></div>')+'<p>Відповіді записано українською для фінального шифру.</p>':'<p>Тут з’являться твої розгадки.</p>')}
+$('help').onclick=()=>modal('Як грати?','<p>Роздивись доказ, прочитай загадку й введи відповідь українською або російською. Кількість спроб необмежена.</p><p>До кожної загадки є дві підказки. Коли розгадаєш, натисни «Далі». Журнал знадобиться у фіналі.</p>')
+$('close').onclick=()=>$('modal').close()
+$('modal').onclick=e=>{if(e.target===$('modal'))$('modal').close()}
+$('again').onclick=()=>{i=0;save();show();window.scrollTo(0,0)}
+show()
+</script></body></html>
