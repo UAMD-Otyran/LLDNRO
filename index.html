@@ -1,14 +1,15 @@
 <!doctype html><html lang=uk><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>ARG • Нижче нуля</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#10131a;color:#f6efdc;font:15px/1.55 system-ui;overflow:hidden}canvas{width:100vw;height:100vh;display:block}#hud,#block,#inv,#message,#cross,#transfer{position:absolute;pointer-events:none;text-shadow:0 1px 3px #000,0 2px 6px #000;font:600 14px/1.6 monospace}#cross{left:50%;top:50%;transform:translate(-50%,-50%);font-size:22px}#hud{left:20px;top:17px}#inv,#message,#block,#transfer{left:50%;transform:translateX(-50%);text-align:center}#inv{bottom:20px;color:#ffc87f}#message{top:9%;white-space:pre-line;z-index:4;max-width:540px;background:#0d1822df;border-radius:8px}#message:not(:empty){padding:14px}#block{top:54%;font-size:12px;color:#fff9}#transfer{bottom:18%;pointer-events:auto}main{position:absolute;left:4%;top:50%;transform:translateY(-50%);background:#0b121aee;width:min(430px,92%);max-height:94vh;overflow:auto;padding:28px;border:1px solid #f2e2b72e;border-radius:12px;box-shadow:0 12px 50px #0005}small{color:#f7ba65;letter-spacing:2px;font:bold 12px monospace}h1{font-size:38px;margin:4px 0 12px;letter-spacing:-1px}p{font-size:14px;color:#b9c8d3}button,input,select{padding:11px 12px;font:bold 14px system-ui;border:1px solid #3b4b59;color:inherit;background:#1c2936;border-radius:5px;cursor:pointer}button:hover{border-color:#ffc473}#start,#transfer{background:#ffc473;color:#191c21}#start{width:100%}div{flex-wrap:wrap}form,div{display:flex;gap:6px;margin:10px 0}input,select{flex:1;min-width:0}button{flex:auto}details{border-top:1px solid #ffffff26;padding-top:12px;margin-top:16px}summary{cursor:pointer;color:#ffc473}#err{color:#ffb696}button[hidden],main[hidden]{display:none}#micHUD{position:absolute;right:14px;top:46px;pointer-events:none;font:600 13px monospace;background:#101721df;color:#8de0b4;max-width:65%;padding:7px 11px;border-radius:6px}#micHUD:empty{display:none}#micState{display:block;font-size:13px;color:#b9cad8}#mic[aria-pressed=true]{border-color:#8de0b4;color:#8de0b4}</style>
+*{box-sizing:border-box}body{margin:0;background:#10131a;color:#f6efdc;font:15px/1.55 system-ui;overflow:hidden}canvas{width:100vw;height:100vh;display:block}#hud,#block,#inv,#message,#cross,#transfer{position:absolute;pointer-events:none;text-shadow:0 1px 3px #000,0 2px 6px #000;font:600 14px/1.6 monospace}#cross{left:50%;top:50%;transform:translate(-50%,-50%);font-size:22px}#hud{left:20px;top:17px}#inv,#message,#block,#transfer{left:50%;transform:translateX(-50%);text-align:center}#inv{bottom:20px;color:#ffc87f}#message{top:9%;white-space:pre-line;z-index:4;max-width:540px;background:#0d1822df;border-radius:8px}#message:not(:empty){padding:14px}#block{top:54%;font-size:12px;color:#fff9}#transfer{bottom:18%;pointer-events:auto}main{position:absolute;left:4%;top:50%;transform:translateY(-50%);background:#0b121aee;width:min(430px,92%);max-height:94vh;overflow:auto;padding:28px;border:1px solid #f2e2b72e;border-radius:12px;box-shadow:0 12px 50px #0005}small{color:#f7ba65;letter-spacing:2px;font:bold 12px monospace}h1{font-size:38px;margin:4px 0 12px;letter-spacing:-1px}p{font-size:14px;color:#b9c8d3}button,input,select{padding:11px 12px;font:bold 14px system-ui;border:1px solid #3b4b59;color:inherit;background:#1c2936;border-radius:5px;cursor:pointer}button:hover{border-color:#ffc473}#start,#transfer{background:#ffc473;color:#191c21}#start{width:100%}div{flex-wrap:wrap}form,div{display:flex;gap:6px;margin:10px 0}input,select{flex:1;min-width:0}button{flex:auto}details{border-top:1px solid #ffffff26;padding-top:12px;margin-top:16px}summary{cursor:pointer;color:#ffc473}#err{color:#ffb696}button[hidden],main[hidden]{display:none}#micHUD{position:absolute;right:14px;top:46px;pointer-events:none;font:600 13px monospace;background:#101721df;color:#8de0b4;max-width:65%;padding:7px 11px;border-radius:6px}#micHUD:empty{display:none}#micState{display:block;font-size:13px;color:#b9cad8}#mic[aria-pressed=true]{border-color:#8de0b4;color:#8de0b4}#bag{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);width:min(92vw,610px);background:#101922f7;padding:24px;border-radius:12px;border:1px solid #526070;z-index:3}#bag h2,#bag h3{margin:8px 0}#bar,#slots{display:flex;justify-content:center;gap:4px}#bar{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);pointer-events:none}#inv{bottom:74px}main:not([hidden])~#bar,#bag:not([hidden])~#bar{display:none}.slot{flex:none;width:min(9vw,50px);aspect-ratio:1;position:relative;padding:0;display:grid;place-items:center;border-radius:4px;background:#101924db;border:1px solid #a2b5c36e;color:#a5b3bd;font:11px monospace}.slot.active{border:2px solid #ffc473;background:#463725eb;color:#ffe1a5}.slot img{width:62%;image-rendering:pixelated}.slot i{position:absolute;left:3px;top:1px;font-style:normal}.slot strong{bottom:1px;right:3px;position:absolute;font-size:14px;color:white;text-shadow:1px 1px 2px black}#slots{display:grid;grid-template-columns:repeat(9,1fr)}#slots .slot{width:100%}#bag[hidden]{display:none}#message{z-index:6}</style>
 <canvas id=c></canvas><span id=micHUD></span><span id=hud></span><span id=cross>+</span><span id=block></span><span id=inv></span><span id=message></span><button hidden id=transfer>Нажми кнопку • Enter</button>
 <main id=panel><small>ARG WORLD &nbsp; / &nbsp; 0.1.28</small><h1>Нижче нуля</h1><p id=err>Читаю регіони світу…</p><button disabled id=start>Увійти в печеру</button>
-<details id=intro><summary>Вступна скриня • /start</summary><p>Песок ×1 · Обсидиан ×1 · Обсидиан ×2 · Еловое бревно ×1 · Гравий ×1</p><form id=prologue><input id=code placeholder="Слово з п’яти літер" required><button>Увійти</button></form></details><p>WASD · рух &nbsp; Shift · біг &nbsp; Пробіл · стрибок<br>Миша або стрілки · огляд &nbsp; M · меню<br>ЛКМ / Q · ламати &nbsp; ПКМ / E · взаємодія<br>B · освітлення &nbsp; H · координати &nbsp; T · слово</p>
+<details id=intro><summary>Вступна скриня • /start</summary><p>Песок ×1 · Обсидиан ×1 · Обсидиан ×2 · Еловое бревно ×1 · Гравий ×1</p><form id=prologue><input id=code placeholder="Слово з п’яти літер" required><button>Увійти</button></form></details><p>WASD · рух &nbsp; Shift · біг &nbsp; Пробіл · стрибок<br>Миша або стрілки · огляд &nbsp; M · меню<br>ЛКМ / Q · ламати &nbsp; ПКМ / E · взаємодія<br>B · освітлення &nbsp; H · координати &nbsp; T · слово<br>I · інвентар &nbsp; 1–9 · слот &nbsp; V · голос</p>
 <form id=speak><input id=word autocomplete=off placeholder="Слово російською"><button>Ввести</button></form>
-<div><button id=mic>Мікрофон · V</button><button id=checkSound>Тест звуку</button><button id=reset>Спочатку</button></div>
-<progress id=level hidden max=1 style="width:100%"></progress><output id=micState role=status>V · увімкнути або вимкнути. Кажи одне слово російською. Браузер може передавати звук сервісу розпізнавання.</output><details><summary>Огляд карти й телепортація</summary><p>Перехід до точки не розгадує попередні загадки. F · вільний політ крізь блоки, пробіл / C · вгору / вниз.</p>
+<div><button id=mic>Мікрофон · V</button><button id=checkSound>Тест звуку</button><button id=bagOpen>Інвентар · I</button><button id=reset>Спочатку</button></div>
+<progress id=level hidden max=1 style="width:100%"></progress><label style="font-size:13px">Мова голосу <select id=lang style="font-size:12px;padding:5px"><option value="ru-RU">Російська</option><option value="uk-UA">Українська</option></select></label><output style="margin-top:8px" id=micState role=status>V · увімкнути або вимкнути. Скажи ключове слово. Браузер може передавати звук сервісу розпізнавання.</output><details><summary>Огляд карти й телепортація</summary><p>Перехід до точки не розгадує попередні загадки. F · вільний політ крізь блоки, пробіл / C · вгору / вниз.</p>
 <div><select id=zone><option value="0">Старт</option><option value="1">Різьблений камінь</option><option value="2">Шахта Морзе</option><option value="3">Мох</option><option value="4">Схованка</option><option value="5">Скриня</option><option value="6">Верхня кнопка</option><option value="7">Вхід до лабіринту</option><option value="8">Плита переходу</option><option value="9">Чорний куб</option><option value="10">Зала жуків</option></select><button id=go>Перейти</button></div><button id=fly>Змінити режим · F</button></details>
-<details><summary>Про копію</summary><p>Регіони від 29.11.2026, етапи плагіна від 02.12.2026. Власні матеріали й освітлення. Вміст скринь та табличок доступний за ПКМ. У цій копії верхня кнопка реагує також на пряме наведення здалеку після першої брами. У фінальному секторі введи відповідь сайту через T. Enter на точці переходу замінює вебкнопку. Голос залежить від браузера й може використовувати мережу. Перезапуск скидає зміни.</p></details></main>
+<details><summary>Про копію</summary><p>Регіони від 29.11.2026, етапи плагіна від 02.12.2026. Власні матеріали й освітлення. Вміст скринь та табличок доступний за ПКМ. У цій копії верхня кнопка реагує також на пряме наведення здалеку після першої брами. У фінальному секторі введи відповідь сайту через T. Enter на точці переходу замінює вебкнопку. Голос залежить від браузера й може використовувати мережу. Перезапуск скидає зміни.</p></details></main><section id=bar></section>
+<section id=bag hidden><small>ARG / СПОРЯДЖЕННЯ</small><h2>Інвентар</h2><section id=slots></section><h3 id=itemName></h3><p id=itemDesc></p><button id=readBook>Прочитати</button> <button id=bagClose>Закрити · I</button><p>1–9 або коліщатко миші · вибрати предмет</p></section>
 <script>const $=id=>document.getElementById(id)
 onerror=(e)=>{$('err').textContent=String(e);document.body.dataset.ready='error'}
 
@@ -155,7 +156,7 @@ return function render(p){
 function play(m,draw){
 const {get,name,put,fill,tiles,web,gates,actual,route}=m,f=Math.floor,pi=Math.PI
 const p={x:.5,y:42,z:.5,a:0,t:-.31,light:false},cv=$('c')
-let flying=false,vy=0,ground=false,keys={},held=false,secret=false,open=false,heard=false,button=false,trap=false,sector=0,step=0,lost=0,webOpen=false,box=false,dead=false,inventory=[],audio,timer,aim=null,stats=true,started=false
+let flying=false,vy=0,ground=false,keys={},held=false,secret=false,open=false,heard=false,button=false,trap=false,sector=0,step=0,lost=0,webOpen=false,box=false,dead=false,audio,timer,aim=null,stats=true,started=false
 function msg(s,ms=4900){$('message').textContent=s;clearTimeout(timer);timer=setTimeout(()=>$('message').textContent='',ms)}
 function at(x,y,z,X,Y,Z){return x===X&&y===Y&&z===Z}
 function inside(x,X,y,Y,z,Z){return f(p.x)>=x&&f(p.x)<=X&&f(p.y)>=y&&f(p.y)<=Y&&f(p.z)>=z&&f(p.z)<=Z}
@@ -172,22 +173,35 @@ function morse(){
  }}catch{msg('−·−   ·−   −−   ·   −·   −··−')}
  setTimeout(()=>{heard=true;msg('Сигнал закінчився')},t*1000)
 }
+function extractCommand(text){
+ let s=text.toLowerCase().replace(/[^а-яёіїєґa-z0-9]+/gi,' ').trim()
+ const aliases={'слухати':'слушать','камінь':'камень','порожнеча':'пустота','колеоптеролог':'колеоптеролог','пустота':'пустота','слушать':'слушать','камень':'камень','балалайка':'балалайка','побег':'побег'}
+ if(['яма','дыра','діра'].includes(s))return s==='діра'?'дыра':s
+ let list=[...new Set(s.split(' ').map(w=>aliases[w]).filter(Boolean))]
+ return list.length===1?list[0]:''
+}
 function voice(word){
- word=word.trim().toLowerCase().replace(/[.!?]/g,'')
+ let cmd=extractCommand(word)
+ if(!cmd){msg('Почув «'+word.slice(0,54)+'». Скажи одне ключове слово.');return}
+ word=cmd
  let spike=inside(-51,51,40,101,112,210),inMorse=inside(-137,-57,34,66,163,224)
  if(word==='колеоптеролог'&&sector===38){
  for(let a of web)put(...a.slice(0,3));webOpen=true;return msg('Прохід відкрито')}
  if(spike&&secret&&!open){
  if(word==='пустота'){
- open=true;inventory.push('Лук','Стріли ×5')
+ open=true;give('bow');give('arrow',5)
  for(let x=-56;x<=-35;x++){let z=155+Math.round(Math.sin((x+48)*.47));fill(x,x,43,49,z-2,z+2)}
  return msg('Чутно рух каменю. Отримано лук і 5 стріл.')}
  if(word==='яма'||word==='дыра'){fill(f(p.x)-4,f(p.x)+4,f(p.y)-36,f(p.y)+8,f(p.z)-4,f(p.z)+4);flying=false;setTimeout(die,1200);return}
  }
  if(word==='слушать'&&inMorse&&Math.hypot(p.x+93,p.y-35,p.z-191)<=35&&!get(-93,36,191)){heard=false;msg('Слухай…');return morse()}
- if(word==='камень'&&heard&&(spike||inMorse||inside(-122,-69,12,75,228,275))){fill(-97,-89,43,51,220,229);if(!inventory.includes('Гладкий камінь ×3'))inventory.push('Гладкий камінь ×3');return msg('Отримано 3 блоки гладкого каменю.')}
- if(['пустота','яма','дыра','слушать','камень','колеоптеролог'].includes(word))msg('Слово розпізнано. Перевір місце та попередній етап.')
- else if(!voiceOn)msg('Немає реакції • '+word)
+ if(word==='камень'&&heard&&(spike||inMorse||inside(-122,-69,12,75,228,275))){fill(-97,-89,43,51,220,229);if(!bag.some(v=>v?.key==='stone'))give('stone',3);return msg('Отримано 3 блоки гладкого каменю.')}
+ if(word==='побег')return msg('Вступ проходиться через скриню /start у меню.')
+ if(word==='балалайка')return msg('У цій версії карти «балалайка» не є командою. Знайди бочку з книгою.')
+ if(word==='колеоптеролог')return msg('Це слово працює лише у фінальному секторі.')
+ if(word==='камень')return msg(!heard?'Спочатку дослухай сигнал Морзе.':'Ти за межами кімнати загадки.')
+ if(word==='слушать')return msg(!inMorse||Math.hypot(p.x+93,p.y-35,p.z-191)>35?'Підійди ближче до таблички.':'Над табличкою ще є блок.')
+ msg(!spike?'Слово почуто, але ти за межами зали.':!secret?'Спершу знайди приховану бочку.':'Цей прохід уже відкрито.')
 }
 function enter(n){
  let list=gates.filter(v=>v[0]===n),v=n===1?list.sort((a,b)=>a[9]-b[9])[0]:list[f(Math.random()*list.length)]
@@ -228,6 +242,62 @@ function ray(){
  if(!/^(air|water|cave_vines|cave_vines_plant|light)$/.test(n))return {x,y,z,d,n,prev,fx:p.x+d*dx-x,fz:p.z+d*dz-z}
  }
 }
+const bag=Array(9).fill(null)
+let picked=0,bagResume=false
+const itemDB={
+ torch:['Факел','ПКМ на блок, щоб поставити. У руці дає світло.','00044000/00455400/00422400/00013000/00013000/00013000/00013000/00033000'],
+ book:['Книга','Натисни «Прочитати», щоб повернутися до загадки.','00000000/02220000/21322220/21333122/21333122/21333122/02222220/00000000'],
+ bow:['Лук','Предмет із першої брами. Використовується біля мітки в залі.','00001110/00010120/00100012/01000012/10000120/01001200/00112000/00000000'],
+ arrow:['Стріли','Запас із першої брами.','00000222/00000022/00000102/00001000/00010000/02100000/22000000/20000000'],
+ stone:['Гладкий камінь','Нагорода за розшифрування Морзе.','00022200/02222222/26662226/76667666/76667666/76667666/07777660/00077000'],
+ stick:['Палиця','Знайдено у скрині.','00000001/00000013/00000130/00001300/00013000/00130000/01300000/13000000'],
+ mace:['Булава','Знайдено у схованці за мохом.','00066620/00662226/00076667/00016760/00130000/01300000/13000000/30000000']
+}
+const icons={}
+for(let [key,[,,rows]] of Object.entries(itemDB)){
+ let icon=document.createElement('canvas');icon.width=icon.height=8;let ctx=icon.getContext('2d')
+ rows.split('/').forEach((row,y)=>[...row].forEach((v,x)=>{if(+v){ctx.fillStyle=['','#c08952','#f4ebd1','#794632','#ff8e28','#ffe662','#9caab8','#596678'][v];ctx.fillRect(x,y,1,1)}}))
+ icons[key]=icon.toDataURL()
+}
+function selected(){return bag[picked]?.key}
+function redrawBag(){
+ let item=bag[picked],db=itemDB[item?.key]
+ $('itemName').textContent=db?db[0]+' × '+item.qty:'Порожній слот'
+ $('itemDesc').textContent=db?db[1]:'Підбирай предмети, щоб заповнити панель.'
+ $('readBook').hidden=selected()!=='book'
+ for(let id of ['slots','bar']){
+ let el=$(id);el.replaceChildren()
+ bag.forEach((it,j)=>{
+ let b=document.createElement(id==='slots'?'button':'span')
+ b.className='slot'+(j===picked?' active':'')
+ b.innerHTML='<i>'+(j+1)+'</i>'
+ if(it){let def=itemDB[it.key];b.title=def[0];b.innerHTML+='<img alt="'+def[0]+'" src="'+icons[it.key]+'">'+(it.qty>1?'<strong>'+it.qty+'</strong>':'')}
+ b.onclick=()=>pick(j);el.append(b)
+ })
+ }
+ $('inv').textContent=db?db[0]:''
+}
+function pick(i){
+ let prev=selected();picked=i
+ if(prev==='torch'||selected()==='torch')p.light=selected()==='torch'
+ redrawBag()
+}
+function give(key,qty=1,equip=false){
+ if(!itemDB[key])return
+ let j=bag.findIndex(a=>a?.key===key)
+ if(j<0){j=bag.indexOf(null);if(j<0)return;bag[j]={key,qty:0}}
+ bag[j].qty+=qty
+ if(equip)pick(j);else redrawBag()
+}
+function bookText(){msg('Меня создают, когда что-то убирают.\nЯ способна поглотить кого угодно, но никогда не бываю полной.\nЧто я?',18000)}
+function inventoryPanel(){
+ if(!$('bag').hidden){$('bag').hidden=true;if(bagResume)start();else menu(true);return}
+ bagResume=$('panel').hidden;keys={};$('panel').hidden=true;$('bag').hidden=false;document.exitPointerLock?.();redrawBag()
+}
+$('bagOpen').onclick=$('bagClose').onclick=inventoryPanel
+$('readBook').onclick=()=>{inventoryPanel();bookText()}
+cv.onwheel=e=>{if($('panel').hidden&&$('bag').hidden){e.preventDefault();pick((picked+(e.deltaY>0?1:8))%9)}}
+redrawBag()
 const playerTorches=new Set(['0,42,2'])
 function breakable(n,x,y,z){
  if(n==='torch'||n==='wall_torch')return playerTorches.has([x,y,z].join(','))
@@ -242,14 +312,15 @@ function act(left){
  if(d>5.3)return msg('Підійди ближче')
  if(!breakable(n,x,y,z))return msg('Цей блок захищено',1050)
  if(n==='moss_block')fill(-140,-127,43,48,120,125)
- if(n==='torch'||n==='wall_torch'){playerTorches.delete(k);held=true;p.light=true;msg('Факел у руці')}
+ if(n==='torch'||n==='wall_torch'){playerTorches.delete(k);held=true;give('torch',1,true);p.light=true;msg('Факел у руці')}
  put(x,y,z);return
  }
+ if(selected()==='book'&&!tile&&k!=='-92,67,248'&&!box)return bookText()
  if(open&&k==='0,94,155'){fill(-63,-59,43,49,160,162);return msg('Відкрився прохід.')}
  if(d>5.3&&!(k==='-92,67,248'&&open))return msg('Підійди ближче')
  if(box&&k==='23,7,521'&&prev[1]===6&&fx>=.8&&fx<=.98&&fz>=.02&&fz<=.2){box=false;tp(93.5,4,511.5);return msg('Зала жуків')}
  if(k==='-92,67,248'){button=true;fill(-93,-87,41,60,249,255);return tp(-90.5,44,252.5)}
- if(secret&&k==='43,45,153')return msg('Меня создают, когда что-то убирают.\nЯ способна поглотить кого угодно, но никогда не бываю полной.\nЧто я?',18000)
+ if(secret&&(k==='43,45,153'||(k==='42,45,153'||k==='43,46,153')&&/torch/.test(n))){if(!bag.some(b=>b?.key==='book'))give('book');return bookText()}
  if(tile?.lines){
  let label=tile.lines.map(v=>{try{let a=JSON.parse(v);return a.text||a}catch{return v}}).join(' ').trim()
  if(k==='-93,35,191')morse()
@@ -257,9 +328,9 @@ function act(left){
  }
  if(tile?.items){
  let items=tile.items.map(v=>v[1].slice(10)+' ×'+v[2])
- inventory.push(...items);tile.items=[];return msg(items.join(' • ')||'Порожньо')
+ for(let v of tile.items)give(v[1].slice(10),v[2]);tile.items=[];return msg(items.join(' • ')||'Порожньо')
  }
- if(held&&!get(...prev)){
+ if(held&&selected()==='torch'&&!get(...prev)){bag[picked]=null;redrawBag()
  playerTorches.add(prev.join(','));put(...prev,prev[1]>y?'torch':'wall_torch');held=false;p.light=false
  if(['42,45,153','43,46,153'].includes(prev.join(','))){secret=true;put(43,45,153,'barrel');put(44,45,153,'polished_andesite');msg('Камінь зрушився.')}
  }
@@ -303,6 +374,7 @@ $('transfer').onclick=()=>{box=true;flying=false;tp(23.5,5,521.5,-pi/4,.69);$('t
 $('reset').onclick=()=>{if(confirm('Скинути проходження?'))location.reload()}
 $('speak').onsubmit=e=>{e.preventDefault();let w=$('word').value;$('word').value='';$('word').blur();voice(w);start()}
 $('mic').onclick=mic
+$('lang').onchange=()=>{if(voiceOn)stopMic('Мову змінено. Увімкни мікрофон повторно.');$('lang').blur()}
 let voiceOn=false,active=null,cycle=0,retry=0,waiting=0,lastWord='',lastAt=0
 const micErrors={
  'not-allowed':'Доступ заборонено. Дозволь мікрофон у налаштуваннях сайту й натисни V.',
@@ -335,7 +407,7 @@ function mic(){
  if(!voiceOn||session!==cycle)return
  let r,began=Date.now(),got=false
  try{
- r=new R();active=r;r.lang='ru-RU';r.continuous=true;r.interimResults=true;r.maxAlternatives=1
+ r=new R();active=r;r.lang=$('lang').value;r.continuous=true;r.interimResults=true;r.maxAlternatives=3
  let valid=()=>active===r&&voiceOn&&session===cycle
  statusMic('Запуск мікрофона…')
  r.onstart=()=>{if(valid())statusMic('Слухаю · V вимкнути')}
@@ -346,7 +418,12 @@ function mic(){
  for(let i=e.resultIndex||0;i<e.results.length;i++){
  let line=e.results[i],spoken=line[0].transcript.trim()
  if(!line.isFinal){statusMic(spoken.slice(0,60)+'…');continue}
- let word=spoken.toLowerCase().replace(/[^а-яёіїєґa-z0-9]+/gi,' ').trim()
+ let match=extractCommand(spoken)
+ if(!match)for(let j=1;j<line.length;j++){
+ let alt=extractCommand(line[j].transcript)
+ if(['слушать','камень','пустота','колеоптеролог'].includes(alt)){match=alt;break}
+ }
+ let word=(match||spoken).toLowerCase().replace(/[^а-яёіїєґa-z0-9]+/gi,' ').trim()
  if(!word)continue
  got=true;retry=0;statusMic('Почув: '+spoken.slice(0,55)+' · V вимкнути')
  if(word===lastWord&&Date.now()-lastAt<1700)continue
@@ -415,8 +492,12 @@ $('go').onclick=()=>{
 }
 for(let j=1;j<=38;j++)$('zone').add(new Option('Лабіринт • сектор '+j,100+j))
 onkeydown=e=>{
+ if(!$('bag').hidden){if(!e.repeat&&['Escape','KeyI'].includes(e.code))inventoryPanel();else if(/^Digit[1-9]$/.test(e.code))pick(+e.code.slice(-1)-1);return}
  if(e.code==='Escape'){if(started)menu(true);$('word').blur();return}
- if(e.target.tagName==='INPUT'||e.target.tagName==='SELECT'||e.repeat)return
+ if(e.repeat||e.target.tagName==='SELECT')return
+ if(e.target.tagName==='INPUT')return
+ if(e.code==='KeyI'){inventoryPanel();return}
+ if(/^Digit[1-9]$/.test(e.code)){pick(+e.code.slice(-1)-1);return}
  if(e.code==='KeyT'){e.preventDefault();menu(true);$('word').focus();return}
  if(e.code==='KeyV'){mic();return}
  if(e.code==='KeyM'){if($('panel').hidden)menu(true);else start();return}
@@ -431,14 +512,14 @@ onkeydown=e=>{
 }
 onkeyup=e=>keys[e.code]=false
 onblur=()=>{keys={}}
-document.onpointerlockchange=()=>{if(!document.pointerLockElement&&$('panel').hidden)menu(true)}
+document.onpointerlockchange=()=>{if(!document.pointerLockElement&&$('panel').hidden&&$('bag').hidden)menu(true)}
 cv.oncontextmenu=e=>e.preventDefault()
-cv.onmousedown=e=>{if(!document.pointerLockElement&&e.button===0){start();return}if(e.button!==1)act(e.button===0)}
+cv.onmousedown=e=>{if(!$('bag').hidden||!$('panel').hidden)return;if(!document.pointerLockElement&&e.button===0){start();return}if(e.button!==1)act(e.button===0)}
 onmousemove=e=>{if($('panel').hidden&&(document.pointerLockElement===cv||e.buttons===4)){p.a-=e.movementX*.0023;p.t=Math.min(1.568,Math.max(-1.568,p.t-e.movementY*.0023))}}
 let last=0,frame=0
 function loop(now){
  let dt=Math.min(.1,(now-last)/1000);last=now
- if($('panel').hidden){while(dt>0){let h=Math.min(dt,.016);tick(h);dt-=h}}
+ if($('panel').hidden&&$('bag').hidden){while(dt>0){let h=Math.min(dt,.016);tick(h);dt-=h}}
  if($('panel').hidden||frame<35||frame%45===0)draw(p)
  if(frame%5===0){
  aim=ray();let t=aim?.n||'',dir=['Пд','Пд-Сх','Сх','Пн-Сх','Пн','Пн-Зх','Зх','Пд-Зх'][((Math.round(p.a*4/pi)%8)+8)%8]
@@ -446,7 +527,7 @@ function loop(now){
  $('hud').hidden=!stats
  $('hud').textContent=(flying?'ОГЛЯД':'ARG')+'   '+[p.x,p.y,p.z].map(a=>a.toFixed(1)).join('   ')+'   '+dir+(sector?'  /  '+sector:'')
  $('block').textContent=sign?sign.join(' ').replace(/"/g,'').trim():aim&&aim.d<5.3?(stats?t.replaceAll('_',' ')+'   '+[aim.x,aim.y,aim.z].join(' '):''):''
- $('inv').textContent=[held?'Факел':'',...inventory].filter(Boolean).join('   •   ')
+
  }
  frame++;if(frame===12)document.body.dataset.ready='yes';requestAnimationFrame(loop)
 }
