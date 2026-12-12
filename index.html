@@ -1,257 +1,128 @@
-<!doctype html><html lang="uk"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover"><title>EMBER 9 • Реактор</title>
+<!doctype html><html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Справа № 07 • Архів туману</title>
 <style>
-*{box-sizing:border-box;user-select:none;touch-action:none}body{margin:0;background:#06090e;color:#fff4da;font:bold 14px monospace;overflow:hidden}main{position:absolute;inset:0;margin:auto;width:min(100vw,177.77vh);height:min(56.25vw,100vh);font-size:min(1.6vw,2.84vh);overflow:hidden}
-canvas,#shade,article{position:absolute;inset:0;width:100%;height:100%}canvas{image-rendering:pixelated}#shade{pointer-events:none;background:radial-gradient(ellipse,transparent 45%,#04041288),repeating-linear-gradient(#0000 0 3px,#0001 3px 4px)}
-article{padding:6% 7%;background:linear-gradient(90deg,#060913f7,#060913bb 34%,transparent 79%)}h1{font:1000 7.5em/.9 Arial,sans-serif;letter-spacing:-.095em;transform:skew(-10deg);margin:.1em 0 .17em -.05em;text-shadow:0 .045em #a84523,0 .08em #411925;width:max-content}b{color:#ff602c}small{letter-spacing:.26em;color:#ff9560}p{line-height:1.6;margin:1.6em 0;color:#e5e7df}button{color:inherit;background:#11202bc9;border:1px solid #82959e88;padding:.8em 1em;font:inherit;cursor:pointer;letter-spacing:.04em}button:active,button:hover{background:#384757}#go{background:#ff642c;color:#130f12;border:0;padding:1em 2em;margin-right:.6em}#go:hover{background:#ffb575}footer{position:absolute;bottom:7%;color:#a5b4bc;font-size:.81em;line-height:1.8}#controls{display:none;position:absolute;inset:0;pointer-events:none}#controls button{position:absolute;pointer-events:auto;font-size:1.35em;padding:.5em;min-width:2.6em}#fire{right:4%;bottom:16%;border-radius:50%;height:3.5em;width:3.5em;background:#ff602c88}
-@media(pointer:coarse){body.play #controls{display:block}footer{font-size:0}footer:after{content:'Ліворуч - рух  /  Праворуч - огляд  /  ◎ - вогонь';font-size:min(1.6vw,2.84vh)}}
-@media(orientation:portrait){body:after{content:'↻  Для гри поверни екран горизонтально';position:absolute;bottom:10%;width:100%;text-align:center;font-size:12px}}
-</style>
-<main><canvas id=c></canvas><div id=shade></div>
-<div id=controls><button style="left:3%;top:10%" id=map>▦</button><button style="right:3%;top:10%" id=pause>Ⅱ</button><button id=fire>◎</button></div>
-<article id=menu><small id=topline>РЕАКТОР &nbsp; / &nbsp; СЕКТОР 01 - 03</small><h1>EMBER <b>9</b></h1><p id=desc>Збери енергоядра. Знайди зелений шлюз.<br>Не дай вартовим розрядити твій костюм.</p>
-<button id=go>▶ &nbsp; ПОЧАТИ</button><button id=quality>320 × 180</button>
-<footer>WASD &nbsp; РУХ &nbsp; / &nbsp; МИША АБО ← → &nbsp; ОГЛЯД &nbsp; / &nbsp; ЛКМ АБО ПРОБІЛ &nbsp; ВОГОНЬ<br>M &nbsp; МАПА &nbsp; / &nbsp; P &nbsp; ПАУЗА &nbsp; / &nbsp; Q &nbsp; ЯКІСТЬ &nbsp; / &nbsp; V &nbsp; ЗВУК</footer></article></main>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 35%,#33433f,#172725 68%,#101c1b);color:#292920;font-family:Georgia,'Times New Roman',serif;--red:#983826;--ink:#292920;--mono:'Courier New',monospace}
+body:after,.paper:after{content:"";position:absolute;inset:0;pointer-events:none;background:url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' width='160' height='160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.72' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath filter='url(%23n)' opacity='.38' d='M0 0h160v160H0z'/%3E%3C/svg%3E");mix-blend-mode:multiply}body:after{position:fixed;z-index:10;opacity:.55}
+button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none;padding:0}button:hover{filter:brightness(1.25)}button:focus-visible,input:focus-visible{outline:2px solid #c68141;outline-offset:4px}
+main{max-width:1140px;width:92%;margin:auto;padding:clamp(18px,5vh,62px) 0}
+header,footer,.line,.tools,form,.brand,.chapters{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header,footer,.mono,label,.tools,button,.stamp,.caption,.tag{font:700 12px var(--mono);letter-spacing:1.4px;text-transform:uppercase}
+header,footer{color:#e8ddbc}header{margin:0 4px 30px}.brand{font-size:15px;letter-spacing:2.8px}.brand svg{width:36px;height:36px}
+#book{border:1px solid #9eaa9577;padding:11px 15px;border-radius:3px}
+.folder{position:relative;padding:12px;background:#92704a;border-radius:4px 8px 7px 5px;box-shadow:0 23px 44px #010a09a8,inset 0 0 0 2px #b08c5f}
+.folder:before{content:'';position:absolute;top:-16px;left:16px;border-radius:6px 12px 0 0;background:#a88658;width:24%;height:22px;transform:skew(26deg)}
+.paper{position:relative;display:grid;grid-template-columns:48% 52%;background:#f4e8c9;box-shadow:0 3px #b6a47e,0 6px #e4d5ae,0 7px 6px #292114;border-radius:2px}
+.left,.right{padding:clamp(26px,4vw,56px);position:relative;min-width:0;display:flex;flex-direction:column}
+.left{background:linear-gradient(90deg,#e7d7b3,#eee1bf 85%,#c9b993 98%,#918465);border-right:1px solid #8e7b55}
+.right{background:linear-gradient(90deg,#b8ab89,#eadfbe 4%,#f5ebd2 16%,#f3e6c6);min-height:clamp(510px,66vh,630px)}
+.rings{position:absolute;left:48%;top:13%;height:74%;width:0;display:flex;flex-direction:column;justify-content:space-between;z-index:2}
+.rings i{width:33px;height:8px;position:relative;left:-16px;border-radius:6px;background:linear-gradient(#403f33,#d9d4b5 35%,#797464 62%,#31352e);box-shadow:0 3px 3px #241a0b77}
+.rings i:before,.rings i:after{content:'';position:absolute;top:-2px;left:-3px;background:#433d2d;border-radius:50%;width:12px;height:12px;z-index:-1;box-shadow:0 1px #fff6df}.rings i:after{left:24px}
+.line{border-bottom:1px solid #51483470;padding-bottom:14px}.mono{color:#6b624d}.red{color:var(--red)}.line .red{font-size:13px}
+#art{flex:1;display:grid;place-items:center;padding:12px 0}#art svg{width:100%;max-height:410px;overflow:visible;display:block}
+.caption{text-align:center;line-height:1.55;font-size:11px;color:#625a43}.stamp{border:3px double var(--red);color:var(--red);transform:rotate(-6deg);padding:5px 9px;opacity:.86}
+.chapters{gap:5px}.chapters i{height:5px;width:17px;background:#d2c4a1}.chapters .done{background:#425747}.chapters .here{background:#a23926}
+h1{font-weight:normal;font-size:clamp(33px,3.75vw,51px);line-height:1.06;margin:30px 0 16px;letter-spacing:-1.5px}
+#story{font:italic 17px/1.45 Georgia;color:#695c46;margin:0 0 21px}
+#riddle{font-size:clamp(19px,1.75vw,23px);line-height:1.48;margin:0 0 28px;white-space:pre-line}
+#answerBox{margin-top:auto}label{color:#78674f;display:block;margin-bottom:10px}form{gap:0}input{width:100%;min-width:0;padding:12px 13px;background:#fffae977;border:1px solid #9a8967;border-right:0;border-radius:2px 0 0 2px;height:49px;font:18px var(--mono);outline:none}
+#submit,#again{background:#863423;color:#fff2d3;height:49px;padding:0 19px;white-space:nowrap;border-radius:0 2px 2px 0}
+#msg{font:16px/1.4 Georgia;min-height:26px;margin:10px 0 4px;color:var(--red)}
+.tools{border-top:1px solid #bbaa87;padding-top:16px;color:#725a3b}.tools button{letter-spacing:1px}.tools button:hover{color:#7e281d}
+footer{margin:26px 4px 0;color:#b4b9a7;font-size:10px}dialog{color:var(--ink);background:#f2e5c5;max-width:min(440px,92vw);width:100%;border:5px double #94774d;padding:24px;box-shadow:0 20px 60px #0008}dialog::backdrop{background:#071716bc}dialog p{line-height:1.5}dialog button{padding:9px;color:var(--red)}.entry{display:flex;justify-content:space-between;border-bottom:1px dashed #9d8969;padding:12px 0;font:15px var(--mono)}[hidden]{display:none!important}
+@media(max-width:790px){main{max-width:540px;width:95%;padding-top:16px}.brand{font-size:11px;letter-spacing:1px;gap:6px}.brand svg{width:26px}header{margin-bottom:23px}#book{font-size:10px;padding:10px}.folder{padding:7px}.paper{display:block}.rings{display:none}.left,.right{background:linear-gradient(105deg,#ebe0c1,#f7edcf);padding:18px 22px;min-height:0}.left{border:0;border-bottom:1px dashed #95825e;padding-bottom:12px}.left .line{padding-bottom:8px}.stamp,.mono,.line .red{font-size:10px}.caption{font-size:9px}#art{padding:3px}#art svg{max-height:clamp(175px,28vh,250px)}#art.detail svg{max-height:300px}.right .line{padding-bottom:10px}h1{margin:16px 0 10px;font-size:32px}#story{font-size:15px;margin-bottom:12px}#riddle{font-size:18px;margin-bottom:18px}#submit{font-size:11px;padding:0 12px}footer{letter-spacing:.5px;font-size:9px}.tools button{font-size:11px}input{font-size:16px}}
+</style></head><body><main>
+<header><div class="brand"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="20" cy="20" r="18"/><path d="M5 20Q20 1 35 20Q20 39 5 20ZM20 2v7m0 22v7"/><circle cx="20" cy="20" r="7"/><circle cx="20" cy="20" r="3" fill="currentColor"/></svg>Архів туману</div><button id="book">☷ Журнал <span id="count"></span></button></header>
+<div class="folder"><div class="paper"><section class="left"><div class="line"><span class="mono" id="fig"></span><span class="stamp">Таємно</span></div><div id="art"></div><div id="caption" class="caption"></div></section>
+<div class="rings"><i></i><i></i><i></i><i></i></div>
+<section class="right"><div class="line"><span class="mono red" id="page"></span><div class="chapters" id="dots"></div></div>
+<h1 id="title"></h1><p id="story"></p><div id="riddle"></div>
+<div id="answerBox"><label for="ans" id="label">Твоя відповідь</label><form id="form"><input id="ans" required maxlength="60" placeholder="Введи слово" autocomplete="off" spellcheck="false"><button id="submit">Перевірити →</button></form>
+<div id="msg" role="status"></div><div class="tools"><button id="hint">✧ Підказка</button><button id="help">Як грати?</button></div></div>
+<button hidden id="again">Почати спочатку</button></section></div></div>
+<footer><span>Бюро дивних явищ • 1937</span><span id="saving">Прогрес зберігається</span></footer>
+</main><dialog id="modal"><div class="line"><b id="modalTitle" class="mono"></b><button id="close" aria-label="Закрити">✕</button></div><div id="body"></div></dialog>
 <script>
-'use strict'
-const $=id=>document.getElementById(id),c=$('c'),g=c.getContext('2d',{alpha:false}),sin=Math.sin,cos=Math.cos,abs=Math.abs,floor=Math.floor,dist=Math.hypot
-let W,H,Z,q=1,mode='title',keys={},x,y,a,level,hp,items,world,remaining,clock=0,shot=0,hurt=0,notice='',ttl=0,showMap=false,kills=0,ac,mute=false,step=0,goal,autoFire=false
-function resize(){W=[192,320,480][q];H=W*9/16;c.width=W;c.height=H;Z=new Float32Array(W);g.imageSmoothingEnabled=false;$('quality').textContent=W+' × '+H}
-resize()
-function sound(f,end,d,type='square',v=.045){
- if(!ac||mute)return
- let o=ac.createOscillator(),s=ac.createGain(),t=ac.currentTime
- o.type=type;o.frequency.value=f;o.frequency.exponentialRampToValueAtTime(end,t+d);s.gain.value=v;s.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(s);s.connect(ac.destination);o.start();o.stop(t+d)
+const $=id=>document.getElementById(id),ink='#302e21',red='#993827',paper='#eee0bf'
+const txt=(x,y,s,size=19,col=ink,extra='')=>'<text text-anchor="middle" x="'+x+'" y="'+y+'" font-size="'+size+'" fill="'+col+'" stroke="none" '+extra+'>'+s+'</text>'
+const repeat=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('')
+function beetle(){
+let half='<g stroke-linecap="round" stroke-linejoin="round">'+
+'<path stroke-width="3" d="M-10-94Q-45-124-47-147L-67-158"/><ellipse cx="-69" cy="-160" rx="7" ry="4" transform="rotate(32 -69 -160)" fill="'+ink+'"/>'+
+['-31,-41 -74,-78 -81,-123 -100,-139','-39,-4 -99,-23 -132,13 -149,12','-40,46 -92,84 -112,136 -136,149'].map((s,i)=>{
+let pts=s.split(' ').map(p=>p.split(',').map(Number)),[a,b,c,d]=pts
+return '<polyline points="'+s+'" stroke-width="4"/><path stroke-width="13" d="M'+a+'L'+b+'"/><path stroke="#aca383" stroke-width="2" d="M'+a+'L'+b+'"/><path stroke-width="7" d="M'+b+'L'+c+'"/>'+repeat(8,j=>'<path stroke-width="1.6" d="M'+(b[0]+(c[0]-b[0])*j/8)+' '+(b[1]+(c[1]-b[1])*j/8)+'l-8 '+(i?-4:3)+'"/>')+'<path d="M'+d+'l-6 -5m6 5l-6 4" stroke-width="2"/>'
+}).join('')+
+'<path fill="'+ink+'" d="M0-116Q-30-121-29-84L0-68M0-90Q-42-91-46-43L0-32M0-42C-77-65-79 94 0 121Z"/>'+
+'<path fill="url(#hatch)" stroke="#ddcc9e" d="M-3-35C-63-52-74 87-3 115Z M-4-84Q-34-81-40-49L-3-43Z"/>'+
+repeat(10,i=>'<path stroke="'+(i%2?'#d8c395':'#131912')+'" stroke-width="'+(i%2?1.2:3)+'" d="M'+(-4-3*i)+' -33 Q'+(-4-7*i)+' 40 -4 '+(113-i*3)+'"/>')+
+repeat(6,i=>'<path stroke="#cfbd93" d="M-5 '+(-83+i*6)+'q-20 0 -29 10"/>')+
+'<ellipse cx="-21" cy="-98" rx="5" ry="9" fill="#cabb92"/><circle cx="-22" cy="-99" r="3" fill="'+ink+'"/><path stroke-width="4" d="M-16-110q-8-12 9-22l-3 12"/></g>'
+return '<g transform="translate(197 182) rotate(-12)"><g opacity=".16" transform="translate(26 19)"><ellipse rx="61" ry="102" fill="'+ink+'"/>'+half+'<g transform="scale(-1 1)">'+half+'</g></g>'+half+'<g transform="scale(-1 1)">'+half+'</g></g>'+
+'<path d="M253 133L318 69h52M158 230l-58 64H29" stroke="'+red+'"/><circle cx="253" cy="133" r="4" fill="'+red+'"/><circle cx="158" cy="230" r="4" fill="'+red+'"/>'+txt(345,62,'A. 1',15,red)+txt(58,287,'B. 2',15,red)+
+repeat(31,i=>'<path d="M'+(124+5*i)+' 335v-'+(i%5?5:12)+'"/>')+'<path d="M124 335h150"/>'
 }
-function art(draw){
- let b=document.createElement('canvas');b.width=b.height=64;let h=b.getContext('2d')
- function r(x,y,w,l,col){h.fillStyle=col;h.fillRect(x,y,w,l)}
- function poly(col,...p){h.fillStyle=col;h.beginPath();for(let i=0;i<p.length;i+=2)h.lineTo(p[i],p[i+1]);h.closePath();h.fill()}
- draw(r,poly,h);return b
+function evidence(i){
+let a=[
+()=>beetle(),
+()=>'<ellipse cx="200" cy="171" rx="149" ry="157" stroke-width="6"/><ellipse cx="200" cy="171" rx="140" ry="148" stroke-width="2"/><ellipse cx="200" cy="171" rx="133" ry="141" fill="#cbd4c9"/><path stroke="#fffbe5" stroke-width="12" opacity=".5" d="M98 151L183 54M120 160l91-104M215 283l85-98"/><g transform="translate(400 0) scale(-1 1)">'+['Слів не знаю.','Але рух губ','повторюю точно.','Хто я?'].map((t,j)=>txt(200,121+36*j,t,20,ink,'font-weight="bold"')).join('')+'</g>',
+()=>'<g transform="rotate(-4 200 175)"><rect x="39" y="23" width="322" height="299" fill="#f9efce"/>'+repeat(13,k=>'<path stroke="#b0ae94" d="M40 '+(49+k*21)+'h320"/>')+'<path d="M66 24v297" stroke="#b3765c"/>'+['Коли впав туман,','Ліхтарі згасли.','Юрба розійшлася.','Час завмер.'].map((s,j)=>txt(200,109+j*42,s,23,ink,'font-style="italic"')).join('')+txt(268,299,'Д-р М.',18,red)+'</g>',
+()=>'<rect x="4" y="21" width="392" height="310" rx="5" fill="#f6eaca"/>'+['682','614','206','738','780'].map((s,j)=>'<g transform="translate(16 '+(43+57*j)+')">'+[...s].map((c,k)=>'<rect x="'+k*31+'" width="28" height="38" rx="3" fill="#39443a"/>'+txt(k*31+14,28,c,25,paper)).join('')+txt(236,24,['1 на своєму місці','1 на чужому місці','2 на чужих місцях','Жодної правильної','1 на чужому місці'][j],17)+'</g>').join(''),
+()=>'<g transform="rotate(-3 200 170)"><rect x="20" y="47" width="360" height="247" fill="#f8eccd"/><path d="M20 47l180 145L380 47M20 294l139-135m221 135L241 159"/><path fill="#eee0bf" d="M20 47l180 145L380 47Z"/>'+[...'РТКЕНВО'].map((s,j)=>{let xx=54+j*48,yy=221+(j%2)*23;return '<circle cx="'+xx+'" cy="'+yy+'" r="23" stroke="'+red+'" stroke-width="2"/>'+txt(xx,yy+1,s,21,red)+txt(xx,yy+16,'6715342'[j],14,ink)}).join('')+txt(200,105,'ПОШТА',19,red)+'</g>',
+()=>'<g transform="translate(200 175)">'+repeat(69,j=>{let t=Math.round((Math.sin(j*7.13)**2*76+8)*(Math.abs(34-j)/34));return '<path stroke-width="3" stroke="'+(j>24&&j<44?red:ink)+'" d="M'+(j*5-170)+' '+(-t)+'v'+(t*2)+'"/>'})+'<circle r="47" stroke="'+red+'" stroke-width="2"/><path stroke="'+red+'" d="M-130 0H130"/></g>'+txt(200,314,'00 : 00 : 00',19,red),
+()=>'<rect x="32" y="8" width="336" height="334" fill="#f6eac8"/>'+txt(200,45,'АРХІВНИЙ ІНДЕКС',19,red)+['03 / 4','02 / 3','01 / 1','06 / 3','05 / 5','05 / 6'].map((s,j)=>txt(200,92+j*42,s,26,ink,'letter-spacing="5"')).join(''),
+()=>beetle()+'<g transform="rotate(-13 200 210)"><rect x="39" y="174" width="322" height="69" fill="#f6eaca" stroke="'+red+'" stroke-width="4"/>'+txt(200,219,'СПРАВУ ЗАКРИТО',29,red,'font-weight="bold"')+'</g>'
+]
+return '<svg viewBox="0 0 400 350" fill="none" stroke="'+ink+'" stroke-width="1.3" font-family="Courier New, monospace" aria-hidden="true"><defs><pattern id="hatch" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="4" fill="#32372b"/><path d="M0 4L4 0" stroke="#b7aa81" stroke-width="1.5"/></pattern></defs>'+a[i]()+'</svg>'
 }
-const textures=Array.from({length:6},(_,n)=>art((r,p,h)=>{
- let dark='#101723',light=['#ff5828','#6deaff','#ffbc42','#ff4133','#42ff9e','#bd80ff'][n]
- r(0,0,64,64,dark)
- for(let i of [1,33]){
- r(i,2,30,59,'#485361');r(i+1,3,28,56,'#303944');r(i+1,4,28,2,'#596371')
- for(let j=0;j<95;j++)r(i+Math.random()*26|0,Math.random()*53+5|0,3,1,'#ffffff0b')
- for(let j of [8,54])for(let k of [4,24])r(i+k,j,2,2,dark)
+const cases=[
+['Слід без слідів','Ентомолог зник. На столі лишився жук під лампою і записка, адресована тобі.','Я маю шість ніг, коли їх шість у нього. Він не зрушив з місця, а я вже переповзла на інший бік столу.\n\nЩо я таке?','Жук під лампою • Зразок A','тінь|тень|тінь жука|тень жука','Уяви, що хтось пересунув лампу.','Я повторюю форму жука й зникаю в темряві.','За тінню на стіні ти помічаєш овальну раму.'],
+['Німий свідок','Під шаром пилу проступають перевернуті рядки.','Мені показують праву руку, а я у відповідь показую ліву.\n\nЯкий предмет залишив це свідчення?','Овальна рама • Напис на склі','дзеркало|зеркало|люстерко|дзеркальце','Прочитай рядки на склі справа наліво.','У ньому ти бачиш власне відображення.','За дзеркалом схована сторінка щоденника.'],
+['Чотири рядки','Запис у щоденнику обривається. На полях дрібним почерком виведено одну фразу.','«Кожен рядок має початок. Разом вони відчинять шухляду».\n\nЩо треба знайти?','Уривок щоденника • Аркуш 12','ключ|ключик','Прочитай запис вертикально.','Візьми першу літеру кожного з чотирьох рядків.','Ключ лежав у корінці щоденника. У шухляді є сейф.'],
+['Сейф у шухляді','Хтось уже пробував підібрати код і записав результати кожної спроби.','У коді три різні цифри. Кожен рядок вказує точну кількість правильних цифр і чи стоять вони на своїх місцях. Решти цифр із цього рядка в коді немає.\n\nЯкий код відкриє сейф?','П’ять спроб • Нуль може бути першим','042|42','Спроба 738 виключає три цифри. Тепер подивись на 780.','У 780 правильний лише нуль. У 206 він теж на чужому місці. Отже, нуль стоїть першим.','За дверцятами лежить лист без адреси.'],
+['Лист без адреси','Сім поштових штемпелів. На кожному по літері й маленькій цифрі.','«Я ніс у собі листа, поки мене не розірвали. Тепер моє ім’я розсипалося на сім частин».\n\nЗбери слово.','Зворотний бік листа • Сім відбитків','конверт|конвертик','Штемпелі поставили в різний час. Цифри підказують порядок.','Почни з К під номером 1, потім знайди О під номером 2.','У конверті ти знаходиш плівку із записом розмови.'],
+['Останній запис','На плівці чути голос доктора. Після запитання він двадцять секунд чекає відповіді.','«Я можу зберігати його годинами. Але щойно вимовлю бодай слово, я його порушу. Про що я говорю?»','Фонограма • Пауза між репліками','мовчання|молчание|тиша|тишина|мовчанку|мовчанка|тишу','Шукай те, що можна порушити власним голосом.','У журналі потрібне слово з восьми літер. Воно починається на М.','За паузою чути шепіт. «День зник з календаря. Поверни його».'],
+['Викреслений день','Усі відповіді вже в журналі. На останній сторінці доктор залишив шість пар чисел.','Перше число в парі вказує на номер запису в журналі. Друге - на позицію літери у відповіді. Рахуй від одиниці.\n\nЯкий день зник?','Шифр доктора • Читай згори вниз','четвер|четверг|у четвер|в четверг','Відкрий журнал. Для шифру використовуй українські слова з нього.','03 / 4 - четверта літера слова КЛЮЧ. Це Ч. Наступна літера - Е.','']
+]
+const key='archivMist.1',pad=n=>String(n).padStart(2,'0')
+let i=0,hints=0,solved=false
+try{let v=Number(localStorage.getItem(key));if(Number.isInteger(v)&&v>=0&&v<=7)i=v}catch{}
+function save(){try{localStorage.setItem(key,i)}catch{$('saving').textContent='Лише на цій вкладці'}}
+function show(){
+ let win=i===7,r=cases[i];solved=false;hints=0
+ $('count').textContent='· '+i+'/7';$('fig').textContent=win?'Архів № 07':'Доказ № '+pad(i+1)
+ $('page').textContent=win?'Розслідування завершено':'Загадка '+pad(i+1)+' / 07'
+ $('dots').innerHTML=repeat(7,j=>'<i class="'+(j<i?'done':j===i?'here':'')+'"></i>')
+ $('art').className=[2,3,4,6].includes(i)?'detail':''
+ $('art').innerHTML=evidence(i)
+ $('caption').textContent=win?'Зразок повернуто до колекції':r[3]
+ $('title').textContent=win?'Четвер повернувся':r[0]
+ $('story').textContent=win?'За вікном розвиднілося. У запиленому кріслі сидів доктор, ніби й не зникав.':r[1]
+ $('riddle').textContent=win?'«Я ж просив вас прийти в четвер», - пробурмотів він.\n\nЖук заворушив лапками. Цього разу його тінь залишилась нерухомою.':r[2]
+ $('answerBox').hidden=win;$('again').hidden=!win
+ $('ans').value='';$('ans').readOnly=false;$('ans').inputMode=i===3?'numeric':'text'
+ $('ans').placeholder=i===3?'Три цифри':'Введи слово'
+ $('label').textContent='Твоя відповідь';$('submit').textContent='Перевірити →';$('hint').hidden=false;$('hint').textContent='✧ Підказка'
+ $('msg').textContent='';$('msg').style.color=''
+}
+const clean=s=>s.toLowerCase().replace(/[^а-яіїєґё0-9a-z]/gi,'').replace(/^(це|это)/,'')
+$('form').onsubmit=e=>{
+ e.preventDefault()
+ if(solved){i++;save();show();window.scrollTo(0,0);return}
+ let r=cases[i]
+ if(!r[4].split('|').some(a=>clean(a)===clean($('ans').value))){
+ $('msg').textContent='Поки не сходиться. Спробуй ще раз.';$('ans').select();return
  }
- r(0,44,64,5,dark);r(0,45,64,2,light);r(0,60,64,1,light)
- if(n===0||n===5){r(9,12,46,28,dark);for(let i=14;i<39;i+=4){r(11,i,42,1,'#66717b');r(11,i+1,42,1,'#05070a')}}
- if(n===1||n===2){for(let i of [5,50]){r(i,4,9,55,dark);r(i+2,8,5,32,light);r(i+3,9,3,29,'#fffadf')}r(17,16,30,22,dark);h.font='bold 17px monospace';h.fillStyle=light;h.fillText('0'+n,22,33)}
- if(n===3){r(0,13,64,24,'#802824');for(let i=0;i<64;i+=16)p(dark,i,37,i+8,37,i+20,13,i+12,13)}
- if(n===4){r(3,2,58,62,light);r(6,5,52,59,'#092529');r(9,8,46,56,'#1b4146');r(31,8,2,56,dark);h.fillStyle=light;h.font='bold 16px monospace';h.fillText('EXIT',13,29);p(light,21,36,32,43,43,36,43,42,32,49,21,42)}
-}))
-const sprites=['bot','heavy','core','heal','bolt','gun'].map((name,n)=>art((r,p,h)=>{
- let black='#090c17',red=n===1?'#bb60ff':'#ff5023',metal='#515d70',white='#fffad9',ice='#5bfaf8'
- if(n<2){
- for(let j=0;j<2;j++){h.save();if(j){h.translate(64,0);h.scale(-1,1)}
- p(black,32,8,19,11,10,6,12,21,3,26,6,46,14,52,18,42,24,57,32,60)
- p(red,31,11,19,15,13,10,16,24,31,27);p('#922640',31,20,16,24,23,42,32,49)
- p(metal,6,28,15,23,20,32,12,46,8,43);p('#a8b4bf',6,28,15,23,18,27,8,32)
- r(9,34,6,5,black);r(10,35,4,2,red);r(26,49,6,6,red);h.restore()}
- p(black,15,25,32,29,49,25,42,38,32,43,22,38);r(24,29,16,8,red);r(28,28,8,10,'#ffb329');r(30,29,4,7,white)
- if(n===1){r(21,6,22,7,black);r(23,8,18,2,red)}
- }else if(n===2){for(let i=0;i<3;i++){let k=10+i*6;p(['#0b303d',ice,white][i],32,k,54-i*6,32,32,64-k,k,32)}p('#00899c',32,17,32,46,47,32)}
- else if(n===3){r(9,20,46,32,black);r(11,22,42,25,'#d7e4df');r(27,24,10,21,'#e12946');r(21,29,22,10,'#e12946')}
- else if(n===4){for(let i=0;i<4;i++){h.fillStyle=['#ff330033','#ff3922aa','#ff8b26',white][i];h.beginPath();h.arc(32,32,31-i*8,0,7);h.fill()}}
- else{
- for(let i=0;i<2;i++){h.save();if(i){h.translate(64,0);h.scale(-1,1)}
- p(black,32,7,24,7,21,15,15,22,13,38,4,50,0,64,32,64)
- p('#753325',14,40,5,54,3,64,22,64);p(red,16,39,7,52,13,58,21,47)
- p(metal,32,10,25,10,22,20,17,24,15,42,22,52,32,52)
- p('#a6b6bf',23,19,17,24,16,35,21,29);p('#252c3e',32,17,24,17,21,29,18,44,24,64,32,64)
- r(23,5,4,9,black);r(24,6,2,5,ice);for(let j=0;j<3;j++)r(20-j,33+j*4,4,2,red);h.restore()}
- r(25,23,14,23,black);r(27,25,10,17,'#405366');r(28,27,8,12,'#142433');r(30,28,4,9,ice);r(23,48,18,10,black);r(26,50,12,3,ice)
- }
-}))
-function say(s){notice=s;ttl=2}
-function reset(l){
- level=l;world=Array.from({length:19},(_,j)=>Array.from({length:19},(_,i)=>i%6&&j%6?0:1+(i*7+j*11+l)%4))
- // Each pair links two adjoining rooms.
- for(let pair of ['01 12 03 14 25 34 45 36 58 67 78','01 12 25 14 34 36 47 78 58','03 34 14 12 25 36 67 78 45'][l].split(' ')){
- let [u,v]=pair.split('').map(Number),i=3+3*(u%3+v%3),j=3+3*(floor(u/3)+floor(v/3))
- for(let k=0;k<=(l===0?1:0);k++)world[j+(v-u===1?k:0)][i+(v-u===3?k:0)]=0
- }
- for(let i of [1,7,13])for(let j of [1,7,13]){world[j][i]=l===2?6:2;world[j+4][i+4]=3}
- goal={x:18,y:15.5};world[15][18]=5
- x=2.5;y=3.5;a=0;hp=100;items=[];shot=hurt=step=0;showMap=false;keys={};autoFire=false
- function add(room,t,dx=0,dy=0){items.push({x:3.5+6*(room%3)+dx,y:3.5+6*floor(room/3)+dy,t,life:t===1?5:2,cd:1.3+room*.1,hit:0})}
- let rooms=[[2,6],[2,3,7],[1,5,6,4]][l];remaining=rooms.length
- rooms.forEach(i=>add(i,2));add(3,3,1,1);add(5,3,-1,1)
- for(let i=1;i<9;i++)add(i,i%(4-l)===0?1:0,i===1?-1.5:1,i===1?0:-1)
- if(l>0)for(let i of [2,6,8])add(i,0,-1,1)
- say('СЕКТОР 0'+(l+1)+'   /   ЗБЕРИ ЯДРА')
+ solved=true;$('ans').value=r[4].split('|')[0].toUpperCase();$('ans').readOnly=true;$('hint').hidden=true
+ $('label').textContent='✓ Розгадано';$('msg').style.color='#335538';$('msg').textContent=r[7]||'У календарі знову сім днів.'
+ $('submit').textContent=i===6?'Фінал →':'Далі →';$('ans').blur();$('count').textContent='· '+(i+1)+'/7'
+ i++;save();i--
 }
-reset(0)
-function wall(u,v){return world[floor(v)]?.[floor(u)]||0}
-function move(o,u,v,r){
- let i=o.x+u,j=o.y+v
- if(!wall(i+Math.sign(u)*r,o.y-r)&&!wall(i+Math.sign(u)*r,o.y+r))o.x=i
- if(!wall(o.x-r,j+Math.sign(v)*r)&&!wall(o.x+r,j+Math.sign(v)*r))o.y=j
-}
-function clear(o){
- let dx=o.x-x,dy=o.y-y,n=Math.ceil(dist(dx,dy)*12)
- for(let i=1;i<n;i++)if(wall(x+dx*i/n,y+dy*i/n))return false
- return true
-}
-function end(m){
- mode=m;document.body.className='';document.exitPointerLock?.();$('menu').hidden=false
- $('topline').textContent=m==='pause'?'ПАУЗА':m==='dead'?'СИГНАЛ ВТРАЧЕНО':'РЕАКТОР СТАБІЛІЗОВАНО'
- $('desc').textContent='Сектор 0'+(level+1)+' / 03   •   Вартових знищено '+kills
- $('go').textContent=m==='pause'?'▶ ПРОДОВЖИТИ':m==='dead'?'↻ ПОВТОРИТИ СЕКТОР':'↻ НОВА ГРА'
- keys={};touch={};autoFire=false;showMap=false
-}
-let startKills=0
-function tick(dt){
- clock+=dt;ttl-=dt;shot-=dt;hurt-=dt
- a+=((keys.ArrowRight||0)-(keys.ArrowLeft||0))*dt*2.65
- let f=+(keys.KeyW||keys.ArrowUp||0)-(keys.KeyS||keys.ArrowDown||0)+joyY,s=(keys.KeyD||0)-(keys.KeyA||0)+joyX
- let speed=dt*3.25/Math.max(1,dist(f,s)),p={x,y}
- move(p,(cos(a)*f-sin(a)*s)*speed,(sin(a)*f+cos(a)*s)*speed,.18)
- step+=dist(x-p.x,y-p.y)*3;x=p.x;y=p.y
- if((keys.Space||autoFire)&&shot<=0){
- shot=.19;sound(310,38,.16,'sawtooth',.11)
- let best=null,min=30
- for(let o of items)if(o.t<2){
- let dx=o.x-x,dy=o.y-y,d=dx*cos(a)+dy*sin(a)
- if(d>0&&d<min&&abs(dx*sin(a)-dy*cos(a))<.32+d*.045&&clear(o)){best=o;min=d}
- }
- if(best){best.hit=.13;if(--best.life<=0){best.dead=true;kills++;sound(140,22,.34,'triangle',.22)}}
- }
- for(let o of items){
- if(o.dead)continue
- let dx=x-o.x,dy=y-o.y,d=dist(dx,dy)
- if(o.t<2){
- o.hit-=dt;o.cd-=dt
- if(d<10&&clear(o)){
- if(d>1.65)move(o,dx/d*dt*.68,dy/d*dt*.68,.22)
- if(o.cd<=0){
- let v=(o.t?2.9:2.35)+level*.24
- items.push({t:4,x:o.x,y:o.y,vx:v*dx/(d||1),vy:v*dy/(d||1)})
- o.cd=(o.t?1.55:2.3)-.14*level;sound(165,80,.2,'triangle')
- }}
- }else if(o.t===4){
- o.x+=o.vx*dt;o.y+=o.vy*dt
- if(wall(o.x,o.y))o.dead=true
- else if(d<.31){o.dead=true;hp-=12;hurt=.36;sound(90,30,.3,'sawtooth');if(hp<=0){hp=0;end('dead');return}}
- }else if(d<.62&&(o.t===2||hp<100)){
- o.dead=true;sound(530,1200,.25,'sine',.12)
- if(o.t===2){remaining--;say(remaining?'ЯДРО ЗІБРАНО':'ШЛЮЗ ВІДКРИТО  /  M - МАПА')}
- else{hp=Math.min(100,hp+40);say('КОСТЮМ ВІДНОВЛЕНО')}
- }}
- items=items.filter(o=>!o.dead)
- if(x>17.17&&abs(y-15.5)<.55){
- if(remaining)say('БРАКУЄ ЯДЕР  '+remaining)
- else if(level===2)end('win')
- else{startKills=kills;reset(level+1);sound(280,990,.55)}
- }
-}
-function label(t,i,j,color='#ffeeda',align='left'){
- g.textAlign=align;g.fillStyle='#020514';g.fillText(t,i+1,j+1);g.fillStyle=color;g.fillText(t,i,j)
-}
-function draw(){
- let cx=cos(a),cy=sin(a),h=H/2,F=W*.65
- for(let j=0;j<h;j++){
- let v=j/h
- g.fillStyle='rgb('+(11+v*15)+','+(14+v*14)+','+(22+v*15)+')';g.fillRect(0,h-j-1,W,1)
- let u=F/(2*(j+.5)),k=abs(u-Math.round(u))<.014?18:0
- g.fillStyle='rgb('+(14+v*40+k)+','+(16+v*38+k)+','+(24+v*39+k)+')';g.fillRect(0,h+j,W,1)
- }
- for(let i=0;i<W;i++){
- let r=(i-W/2)/F,dx=cx-cy*r,dy=cy+cx*r,ix=floor(x),iy=floor(y),sx=dx<0?-1:1,sy=dy<0?-1:1
- let ux=1/abs(dx),uy=1/abs(dy),tx=(sx>0?ix+1-x:x-ix)*ux,ty=(sy>0?iy+1-y:y-iy)*uy,d,side,t
- do{side=tx>ty;if(side){d=ty;ty+=uy;iy+=sy}else{d=tx;tx+=ux;ix+=sx}t=world[iy][ix]}while(!t)
- Z[i]=d;let b=Math.ceil(F/d/2),u=side?x+dx*d:y+dy*d
- g.drawImage(textures[t-1],floor((u-floor(u))*64),0,1,64,i,h-b,1,b*2)
- g.globalAlpha=Math.min(.9,d*.068+(side?.18:0));g.fillStyle='#060916';g.fillRect(i,h-b,1,b*2);g.globalAlpha=1
- }
- for(let o of items){o.z=(o.x-x)*cx+(o.y-y)*cy;o.u=(o.y-y)*cx-(o.x-x)*cy}
- for(let o of items.slice().sort((a,b)=>b.z-a.z)){
- if(o.z<.1)continue
- let b=F/o.z,size=b*[.89,1.08,.55,.54,.22][o.t],left=W/2+b*o.u-size/2,top=h-size/2+b*(o.t===3?.32:o.t===4?0:.035*sin(clock*3+o.x))
- let first=Math.max(0,floor(left)),last=Math.min(W,Math.ceil(left+size))
- if(o.hit>0)g.globalCompositeOperation='lighter'
- for(let i=first;i<last;i++)if(o.z<Z[i]){
- let j=i;while(i+1<last&&o.z<Z[i+1])i++
- g.save();g.beginPath();g.rect(j,0,i-j+1,H);g.clip();g.drawImage(sprites[o.t],left,top,size,size);if(o.hit>0)g.drawImage(sprites[o.t],left,top,size,size);g.restore()
- }
- g.globalCompositeOperation='source-over'
- }
- g.save();g.scale(W/320,W/320)
- let gx=160+sin(step)*2,gy=105+abs(cos(step))*2+Math.max(0,shot)*35
- if(shot>.115)g.drawImage(sprites[4],gx-19,gy-21,38,38)
- g.drawImage(sprites[5],gx-37,gy,74,74)
- if(hurt>0){g.fillStyle='rgba(255,35,0,'+hurt+')';g.fillRect(0,0,320,180)}
- g.fillStyle='#faffdf';for(let i of [-6,4]){g.fillRect(160+i,90,3,1);g.fillRect(160,90+i,1,3)}
- if(mode==='play'){
- g.font='bold 9px monospace';g.fillStyle='#060b14dd';g.fillRect(0,162,320,18)
- label('+ '+hp,8,174,'#ff7548');for(let i=0;i<10;i++){g.fillStyle=i<hp/10?'#ff6134':'#462834';g.fillRect(39+i*6,168,4,6)}
- label('СЕКТОР 0'+(level+1),160,174,'#ffebcf','center');label(remaining?'ЯДРА  '+remaining:'EXIT  ↗',311,174,'#57ffe7','right')
- if(ttl>0)label(notice,160,15,'#fff5cd','center')
- if(showMap){
- g.fillStyle='#040713ed';g.fillRect(89,6,142,153)
- for(let j=0;j<19;j++)for(let i=0;i<19;i++){g.fillStyle=world[j][i]?'#344154':'#111723';g.fillRect(94+i*7,10+j*7,7,7)}
- g.fillStyle='#65ff90';g.fillRect(220,115,7,7)
- for(let o of items)if(o.t===2||o.t===3){g.fillStyle=o.t===2?'#4affff':'#ff4667';g.fillRect(92+7*o.x,8+7*o.y,5,5)}
- g.save();g.translate(94+7*x,10+7*y);g.rotate(a);g.fillStyle='#ff9535';g.beginPath();g.moveTo(5,0);g.lineTo(-3,-3);g.lineTo(-3,3);g.fill();g.restore()
- label('ЯДРА',101,154,'#4affff');label('+ HP',149,154,'#ff4667');label('EXIT',194,154,'#65ff90')
- }}
- g.restore()
-}
-let touch={},joyX=0,joyY=0
-function begin(mouse){
- try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume()}catch{}
- if(mode==='dead'){kills=startKills;reset(level)}
- else if(mode!=='pause'){kills=startKills=0;reset(0)}
- mode='play';$('menu').hidden=true;document.body.className='play';joyX=joyY=0
- if(mouse)lock()
- sound(190,555,.2)
-}
-function lock(){try{c.requestPointerLock?.()?.catch(()=>{})}catch{}}
-$('go').onclick=()=>begin(!matchMedia('(pointer:coarse)').matches)
-$('quality').onclick=()=>{q=(q+1)%3;resize();draw()}
-$('pause').onclick=()=>end('pause')
-$('map').onclick=()=>showMap=!showMap
-$('fire').onpointerdown=e=>{e.target.setPointerCapture(e.pointerId);autoFire=true}
-$('fire').onlostpointercapture=()=>autoFire=false
-onkeydown=e=>{
- if(e.repeat)return
- if(e.code==='KeyQ')$('quality').click()
- if(e.code==='KeyV'){mute=!mute;say(mute?'ЗВУК ВИМКНЕНО':'ЗВУК УВІМКНЕНО')}
- if(mode!=='play'){if(e.code==='Enter'||e.code==='Space'||(mode==='pause'&&e.code==='KeyP')){e.preventDefault();begin(false)}return}
- keys[e.code]=1
- if(e.code==='KeyM')showMap=!showMap
- if(e.code==='Escape'||e.code==='KeyP')end('pause')
-}
-onkeyup=e=>keys[e.code]=0
-onblur=()=>{if(mode==='play')end('pause')}
-c.onpointerdown=e=>{
- if(mode!=='play')return
- if(e.pointerType==='mouse'){if(!document.pointerLockElement)lock();autoFire=true;return}
- c.setPointerCapture(e.pointerId)
- touch[e.pointerId]={x:e.clientX,y:e.clientY,move:e.clientX<innerWidth/2}
-}
-onpointermove=e=>{
- if(mode!=='play')return
- if(e.pointerType==='mouse'){if(document.pointerLockElement===c||e.buttons)a+=e.movementX*.003;return}
- let t=touch[e.pointerId];if(!t)return
- if(t.move){let k=c.clientHeight*.13;joyX=(e.clientX-t.x)/k;joyY=(t.y-e.clientY)/k}
- else{a+=(e.clientX-t.x)/c.clientWidth*4;t.x=e.clientX}
-}
-onpointerup=onpointercancel=e=>{
- if(e.pointerType==='mouse')autoFire=false
- if(touch[e.pointerId]?.move)joyX=joyY=0
- delete touch[e.pointerId]
-}
-let last=0
-function loop(now){
- if(mode==='play'){
- let dt=Math.min(.1,(now-last)/1000)
- while(dt>0&&mode==='play'){let d=Math.min(.016,dt);tick(d);dt-=d}
- draw()
- }
- last=now;requestAnimationFrame(loop)
-}
-x=6.55;a=-.33;draw();requestAnimationFrame(loop)
-</script></html>
+function modal(t,s){$('modalTitle').textContent=t;$('body').innerHTML=s;$('modal').showModal()}
+$('hint').onclick=()=>{hints=Math.min(2,hints+1);modal('Підказка '+hints+' / 2','<p>'+cases[i][4+hints]+'</p>');$('hint').textContent=hints===1?'✧ Ще підказка':'✧ Підказка 2'}
+$('book').onclick=()=>{let n=i+Number(solved);modal('Журнал відповідей',n?repeat(n,j=>'<div class="entry"><span>'+pad(j+1)+'</span><b>'+cases[j][4].split('|')[0].toUpperCase()+'</b></div>')+'<p>Відповіді записано українською для фінального шифру.</p>':'<p>Тут з’являться твої розгадки.</p>')}
+$('help').onclick=()=>modal('Як грати?','<p>Роздивись доказ, прочитай загадку й введи відповідь українською або російською. Кількість спроб необмежена.</p><p>До кожної загадки є дві підказки. Коли розгадаєш, натисни «Далі». Журнал знадобиться у фіналі.</p>')
+$('close').onclick=()=>$('modal').close()
+$('modal').onclick=e=>{if(e.target===$('modal'))$('modal').close()}
+$('again').onclick=()=>{i=0;save();show();window.scrollTo(0,0)}
+show()
+</script></body></html>
