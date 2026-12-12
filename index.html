@@ -1,12 +1,12 @@
 <!doctype html><html lang=uk><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>ARG • Нижче нуля</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#10131a;color:#f6efdc;font:15px/1.55 system-ui;overflow:hidden}canvas{width:100vw;height:100vh;display:block}#hud,#block,#inv,#message,#cross,#transfer{position:absolute;pointer-events:none;text-shadow:0 1px 3px #000,0 2px 6px #000;font:600 14px/1.6 monospace}#cross{left:50%;top:50%;transform:translate(-50%,-50%);font-size:22px}#hud{left:20px;top:17px}#inv,#message,#block,#transfer{left:50%;transform:translateX(-50%);text-align:center}#inv{bottom:20px;color:#ffc87f}#message{top:9%;white-space:pre-line;z-index:4;max-width:540px;background:#0d1822df;border-radius:8px}#message:not(:empty){padding:14px}#block{top:54%;font-size:12px;color:#fff9}#transfer{bottom:18%;pointer-events:auto}main{position:absolute;left:4%;top:50%;transform:translateY(-50%);background:#0b121aee;width:min(430px,92%);max-height:94vh;overflow:auto;padding:28px;border:1px solid #f2e2b72e;border-radius:12px;box-shadow:0 12px 50px #0005}small{color:#f7ba65;letter-spacing:2px;font:bold 12px monospace}h1{font-size:38px;margin:4px 0 12px;letter-spacing:-1px}p{font-size:14px;color:#b9c8d3}button,input,select{padding:11px 12px;font:bold 14px system-ui;border:1px solid #3b4b59;color:inherit;background:#1c2936;border-radius:5px;cursor:pointer}button:hover{border-color:#ffc473}#start,#transfer{background:#ffc473;color:#191c21}#start{width:100%}form,div{display:flex;gap:6px;margin:10px 0}input,select{flex:1;min-width:0}button{flex:auto}details{border-top:1px solid #ffffff26;padding-top:12px;margin-top:16px}summary{cursor:pointer;color:#ffc473}#err{color:#ffb696}button[hidden],main[hidden]{display:none}</style>
-<canvas id=c></canvas><span id=hud></span><span id=cross>+</span><span id=block></span><span id=inv></span><span id=message></span><button hidden id=transfer>Нажми кнопку • Enter</button>
+*{box-sizing:border-box}body{margin:0;background:#10131a;color:#f6efdc;font:15px/1.55 system-ui;overflow:hidden}canvas{width:100vw;height:100vh;display:block}#hud,#block,#inv,#message,#cross,#transfer{position:absolute;pointer-events:none;text-shadow:0 1px 3px #000,0 2px 6px #000;font:600 14px/1.6 monospace}#cross{left:50%;top:50%;transform:translate(-50%,-50%);font-size:22px}#hud{left:20px;top:17px}#inv,#message,#block,#transfer{left:50%;transform:translateX(-50%);text-align:center}#inv{bottom:20px;color:#ffc87f}#message{top:9%;white-space:pre-line;z-index:4;max-width:540px;background:#0d1822df;border-radius:8px}#message:not(:empty){padding:14px}#block{top:54%;font-size:12px;color:#fff9}#transfer{bottom:18%;pointer-events:auto}main{position:absolute;left:4%;top:50%;transform:translateY(-50%);background:#0b121aee;width:min(430px,92%);max-height:94vh;overflow:auto;padding:28px;border:1px solid #f2e2b72e;border-radius:12px;box-shadow:0 12px 50px #0005}small{color:#f7ba65;letter-spacing:2px;font:bold 12px monospace}h1{font-size:38px;margin:4px 0 12px;letter-spacing:-1px}p{font-size:14px;color:#b9c8d3}button,input,select{padding:11px 12px;font:bold 14px system-ui;border:1px solid #3b4b59;color:inherit;background:#1c2936;border-radius:5px;cursor:pointer}button:hover{border-color:#ffc473}#start,#transfer{background:#ffc473;color:#191c21}#start{width:100%}div{flex-wrap:wrap}form,div{display:flex;gap:6px;margin:10px 0}input,select{flex:1;min-width:0}button{flex:auto}details{border-top:1px solid #ffffff26;padding-top:12px;margin-top:16px}summary{cursor:pointer;color:#ffc473}#err{color:#ffb696}button[hidden],main[hidden]{display:none}#micHUD{position:absolute;right:14px;top:46px;pointer-events:none;font:600 13px monospace;background:#101721df;color:#8de0b4;max-width:65%;padding:7px 11px;border-radius:6px}#micHUD:empty{display:none}#micState{display:block;font-size:13px;color:#b9cad8}#mic[aria-pressed=true]{border-color:#8de0b4;color:#8de0b4}</style>
+<canvas id=c></canvas><span id=micHUD></span><span id=hud></span><span id=cross>+</span><span id=block></span><span id=inv></span><span id=message></span><button hidden id=transfer>Нажми кнопку • Enter</button>
 <main id=panel><small>ARG WORLD &nbsp; / &nbsp; 0.1.28</small><h1>Нижче нуля</h1><p id=err>Читаю регіони світу…</p><button disabled id=start>Увійти в печеру</button>
 <details id=intro><summary>Вступна скриня • /start</summary><p>Песок ×1 · Обсидиан ×1 · Обсидиан ×2 · Еловое бревно ×1 · Гравий ×1</p><form id=prologue><input id=code placeholder="Слово з п’яти літер" required><button>Увійти</button></form></details><p>WASD · рух &nbsp; Shift · біг &nbsp; Пробіл · стрибок<br>Миша або стрілки · огляд &nbsp; M · меню<br>ЛКМ / Q · ламати &nbsp; ПКМ / E · взаємодія<br>B · освітлення &nbsp; H · координати &nbsp; T · слово</p>
 <form id=speak><input id=word autocomplete=off placeholder="Слово російською"><button>Ввести</button></form>
-<div><button id=mic>Мікрофон · V</button><button id=reset>Спочатку</button></div>
-<details><summary>Огляд карти й телепортація</summary><p>Перехід до точки не розгадує попередні загадки. F · вільний політ крізь блоки, пробіл / C · вгору / вниз.</p>
+<div><button id=mic>Мікрофон · V</button><button id=checkSound>Тест звуку</button><button id=reset>Спочатку</button></div>
+<progress id=level hidden max=1 style="width:100%"></progress><output id=micState role=status>V · увімкнути або вимкнути. Кажи одне слово російською. Браузер може передавати звук сервісу розпізнавання.</output><details><summary>Огляд карти й телепортація</summary><p>Перехід до точки не розгадує попередні загадки. F · вільний політ крізь блоки, пробіл / C · вгору / вниз.</p>
 <div><select id=zone><option value="0">Старт</option><option value="1">Різьблений камінь</option><option value="2">Шахта Морзе</option><option value="3">Мох</option><option value="4">Схованка</option><option value="5">Скриня</option><option value="6">Верхня кнопка</option><option value="7">Вхід до лабіринту</option><option value="8">Плита переходу</option><option value="9">Чорний куб</option><option value="10">Зала жуків</option></select><button id=go>Перейти</button></div><button id=fly>Змінити режим · F</button></details>
 <details><summary>Про копію</summary><p>Регіони від 29.11.2026, етапи плагіна від 02.12.2026. Власні матеріали й освітлення. Вміст скринь та табличок доступний за ПКМ. У цій копії верхня кнопка реагує також на пряме наведення здалеку після першої брами. У фінальному секторі введи відповідь сайту через T. Enter на точці переходу замінює вебкнопку. Голос залежить від браузера й може використовувати мережу. Перезапуск скидає зміни.</p></details></main>
 <script>const $=id=>document.getElementById(id)
@@ -155,7 +155,7 @@ return function render(p){
 function play(m,draw){
 const {get,name,put,fill,tiles,web,gates,actual,route}=m,f=Math.floor,pi=Math.PI
 const p={x:.5,y:42,z:.5,a:0,t:-.31,light:false},cv=$('c')
-let flying=false,vy=0,ground=false,keys={},held=false,secret=false,open=false,heard=false,button=false,trap=false,sector=0,step=0,lost=0,webOpen=false,box=false,dead=false,inventory=[],audio,timer,rec,aim=null,stats=true,started=false
+let flying=false,vy=0,ground=false,keys={},held=false,secret=false,open=false,heard=false,button=false,trap=false,sector=0,step=0,lost=0,webOpen=false,box=false,dead=false,inventory=[],audio,timer,aim=null,stats=true,started=false
 function msg(s,ms=4900){$('message').textContent=s;clearTimeout(timer);timer=setTimeout(()=>$('message').textContent='',ms)}
 function at(x,y,z,X,Y,Z){return x===X&&y===Y&&z===Z}
 function inside(x,X,y,Y,z,Z){return f(p.x)>=x&&f(p.x)<=X&&f(p.y)>=y&&f(p.y)<=Y&&f(p.z)>=z&&f(p.z)<=Z}
@@ -186,7 +186,8 @@ function voice(word){
  }
  if(word==='слушать'&&inMorse&&Math.hypot(p.x+93,p.y-35,p.z-191)<=35&&!get(-93,36,191)){heard=false;msg('Слухай…');return morse()}
  if(word==='камень'&&heard&&(spike||inMorse||inside(-122,-69,12,75,228,275))){fill(-97,-89,43,51,220,229);if(!inventory.includes('Гладкий камінь ×3'))inventory.push('Гладкий камінь ×3');return msg('Отримано 3 блоки гладкого каменю.')}
- msg('Немає реакції • '+word)
+ if(['пустота','яма','дыра','слушать','камень','колеоптеролог'].includes(word))msg('Слово розпізнано. Перевір місце та попередній етап.')
+ else if(!voiceOn)msg('Немає реакції • '+word)
 }
 function enter(n){
  let list=gates.filter(v=>v[0]===n),v=n===1?list.sort((a,b)=>a[9]-b[9])[0]:list[f(Math.random()*list.length)]
@@ -227,19 +228,25 @@ function ray(){
  if(!/^(air|water|cave_vines|cave_vines_plant|light)$/.test(n))return {x,y,z,d,n,prev,fx:p.x+d*dx-x,fz:p.z+d*dz-z}
  }
 }
+const playerTorches=new Set(['0,42,2'])
+function breakable(n,x,y,z){
+ if(n==='torch'||n==='wall_torch')return playerTorches.has([x,y,z].join(','))
+ if(n==='cracked_deepslate_bricks')return x>=-96&&x<=-93&&z>=189&&z<=192&&y>=36&&y<=41
+ if(n==='moss_block')return x>=-119&&x<=-115&&y>=40&&y<=44&&z>=138&&z<=142
+ return false
+}
 function act(left){
  let r=ray();if(!r)return
  let {x,y,z,d,n,prev,fx,fz}=r,k=[x,y,z].join(','),tile=tiles[k]
- if(open&&k==='0,94,155'){fill(-63,-59,43,49,160,162);return msg('Відкрився прохід.')}
- if(d>5.3&&!(k==='-92,67,248'&&open))return msg('Підійди ближче')
  if(left){
- let moss=n==='moss_block'&&x>=-119&&x<=-115&&y>=40&&y<=44&&z>=138&&z<=142
- let dig=y>=42&&y<=55&&['stone','tuff','andesite','deepslate','polished_tuff'].includes(n)&&[[-5,5,10,34],[-2,24,31,37],[19,25,34,65],[-8,25,59,65],[-8,-2,62,96],[-8,14,90,96],[8,14,93,138],[-9,14,132,138],[-20,8,138,164]].some(([a,b,c,d])=>x>=a&&x<=b&&z>=c&&z<=d)
- if(moss)fill(-140,-127,43,48,120,125)
- if(/torch/.test(n)){held=true;p.light=true;msg('Факел у руці')}
- else if(!moss&&!dig&&!(n==='cracked_deepslate_bricks'&&x>=-96&&x<=-93&&z>=189&&z<=192&&y>=36&&y<=41))return msg('Цей блок не ламається')
+ if(d>5.3)return msg('Підійди ближче')
+ if(!breakable(n,x,y,z))return msg('Цей блок захищено',1050)
+ if(n==='moss_block')fill(-140,-127,43,48,120,125)
+ if(n==='torch'||n==='wall_torch'){playerTorches.delete(k);held=true;p.light=true;msg('Факел у руці')}
  put(x,y,z);return
  }
+ if(open&&k==='0,94,155'){fill(-63,-59,43,49,160,162);return msg('Відкрився прохід.')}
+ if(d>5.3&&!(k==='-92,67,248'&&open))return msg('Підійди ближче')
  if(box&&k==='23,7,521'&&prev[1]===6&&fx>=.8&&fx<=.98&&fz>=.02&&fz<=.2){box=false;tp(93.5,4,511.5);return msg('Зала жуків')}
  if(k==='-92,67,248'){button=true;fill(-93,-87,41,60,249,255);return tp(-90.5,44,252.5)}
  if(secret&&k==='43,45,153')return msg('Меня создают, когда что-то убирают.\nЯ способна поглотить кого угодно, но никогда не бываю полной.\nЧто я?',18000)
@@ -253,7 +260,7 @@ function act(left){
  inventory.push(...items);tile.items=[];return msg(items.join(' • ')||'Порожньо')
  }
  if(held&&!get(...prev)){
- put(...prev,prev[1]>y?'torch':'wall_torch');held=false;p.light=false
+ playerTorches.add(prev.join(','));put(...prev,prev[1]>y?'torch':'wall_torch');held=false;p.light=false
  if(['42,45,153','43,46,153'].includes(prev.join(','))){secret=true;put(43,45,153,'barrel');put(44,45,153,'polished_andesite');msg('Камінь зрушився.')}
  }
 }
@@ -296,16 +303,102 @@ $('transfer').onclick=()=>{box=true;flying=false;tp(23.5,5,521.5,-pi/4,.69);$('t
 $('reset').onclick=()=>{if(confirm('Скинути проходження?'))location.reload()}
 $('speak').onsubmit=e=>{e.preventDefault();let w=$('word').value;$('word').value='';$('word').blur();voice(w);start()}
 $('mic').onclick=mic
+let voiceOn=false,active=null,cycle=0,retry=0,waiting=0,lastWord='',lastAt=0
+const micErrors={
+ 'not-allowed':'Доступ заборонено. Дозволь мікрофон у налаштуваннях сайту й натисни V.',
+ 'service-not-allowed':'Браузер заблокував розпізнавання. Спробуй Chrome або введи слово через T.',
+ 'audio-capture':'Немає доступного мікрофона. Перевір пристрій вводу.',
+ 'language-not-supported':'Розпізнавання російської недоступне. Введи слово через T.',
+ network:'Сервіс розпізнавання недоступний. Перевір мережу або введи слово через T.',
+ 'no-speech':'Голосу не чути. Перевір вибраний мікрофон.',
+ aborted:'Розпізнавання перервано. Натисни V для повтору.'
+}
+function statusMic(t){
+ $('mic').textContent=voiceOn?'Вимкнути · V':'Мікрофон · V'
+ $('mic').setAttribute('aria-pressed',String(voiceOn))
+ $('micState').textContent=t
+ $('micHUD').textContent=voiceOn?'● '+t:''
+}
+function stopMic(t='Мікрофон вимкнено',error=false){
+ voiceOn=false;cycle++;clearTimeout(waiting)
+ let old=active;active=null
+ try{old?.abort()}catch{}
+ statusMic(t);if(error)msg(t,8500)
+}
 function mic(){
- try{
+ if($('mic').disabled)return
+ if(voiceOn)return stopMic()
  let R=window.SpeechRecognition||window.webkitSpeechRecognition
- if(!R)throw Error()
- if(rec){rec.stop();return}
- rec=new R();rec.lang='ru-RU';rec.onresult=e=>voice(e.results[0][0].transcript)
- rec.onerror=()=>msg('Голос недоступний. Натисни T і введи слово.')
- rec.onend=()=>{rec=null;$('mic').textContent='Мікрофон · V'}
- rec.start();$('mic').textContent='Слухаю…';msg('Слухаю…')
- }catch{rec=null;msg('Скористайся текстовим полем T')}
+ if(!R)return stopMic('Браузер не підтримує голосові команди. Спробуй Chrome або натисни T.',true)
+ voiceOn=true;let session=++cycle;retry=0;lastWord=''
+ function launch(){
+ if(!voiceOn||session!==cycle)return
+ let r,began=Date.now(),got=false
+ try{
+ r=new R();active=r;r.lang='ru-RU';r.continuous=true;r.interimResults=true;r.maxAlternatives=1
+ let valid=()=>active===r&&voiceOn&&session===cycle
+ statusMic('Запуск мікрофона…')
+ r.onstart=()=>{if(valid())statusMic('Слухаю · V вимкнути')}
+ r.onaudiostart=()=>{if(valid())statusMic('Слухаю · V вимкнути')}
+ r.onspeechstart=()=>{if(valid())statusMic('Чую голос…')}
+ r.onresult=e=>{
+ if(!valid())return
+ for(let i=e.resultIndex||0;i<e.results.length;i++){
+ let line=e.results[i],spoken=line[0].transcript.trim()
+ if(!line.isFinal){statusMic(spoken.slice(0,60)+'…');continue}
+ let word=spoken.toLowerCase().replace(/[^а-яёіїєґa-z0-9]+/gi,' ').trim()
+ if(!word)continue
+ got=true;retry=0;statusMic('Почув: '+spoken.slice(0,55)+' · V вимкнути')
+ if(word===lastWord&&Date.now()-lastAt<1700)continue
+ lastWord=word;lastAt=Date.now()
+ voice(word)
+ }}
+ r.onerror=e=>{
+ if(!valid())return
+ if(e.error==='no-speech'){statusMic('Слухаю · голосу не чути');return}
+ stopMic(micErrors[e.error]||'Помилка голосу: '+e.error+' · T для тексту',true)
+ }
+ r.onend=()=>{
+ if(!valid())return
+ active=null
+ retry=!got&&Date.now()-began<2000?retry+1:0
+ if(retry>=3)return stopMic('Браузер завершує запис. Перевір мікрофон або скористайся T.',true)
+ statusMic('Поновлюю розпізнавання…');waiting=setTimeout(launch,300+retry*450)
+ }
+ r.start()
+ }catch(e){stopMic('Запуск не вдався: '+e.name+'. Спробуй ще раз або натисни T.',true)}
+ }
+ launch()
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&voiceOn)stopMic('Мікрофон вимкнено після зміни вкладки')})
+window.addEventListener('pagehide',()=>{if(voiceOn)stopMic()})
+$('checkSound').onclick=async()=>{
+ if(voiceOn)stopMic()
+ let stream,ctx,frame,off=false
+ $('checkSound').disabled=true;$('mic').disabled=true
+ const done=t=>{
+ off=true;cancelAnimationFrame(frame);stream?.getTracks().forEach(a=>a.stop());ctx?.close().catch(()=>{})
+ $('checkSound').disabled=false;$('mic').disabled=false;$('level').hidden=true
+ statusMic(t)
+ }
+ try{
+ statusMic('Дозволь доступ до мікрофона для перевірки.')
+ ctx=new AudioContext();await ctx.resume()
+ stream=await navigator.mediaDevices.getUserMedia({audio:true})
+ if(document.hidden)return done('Перевірку зупинено')
+ const analyser=ctx.createAnalyser(),buf=new Float32Array(1024)
+ analyser.fftSize=1024;ctx.createMediaStreamSource(stream).connect(analyser)
+ $('level').hidden=false;statusMic('Говори 5 секунд. Звук перевіряється локально.')
+ let peak=0
+ const update=()=>{
+ analyser.getFloatTimeDomainData(buf)
+ let amp=Math.sqrt(buf.reduce((a,v)=>a+v*v,0)/buf.length)
+ peak=Math.max(peak,amp);$('level').value=Math.min(1,amp*12);frame=requestAnimationFrame(update)
+ }
+ update()
+ let stop=()=>{if(off)return;document.removeEventListener('visibilitychange',stop);done(peak>.004?'Мікрофон отримує звук. Для команд натисни V.':'Звук дуже тихий або відсутній. Перевір пристрій вводу.')}
+ document.addEventListener('visibilitychange',stop);setTimeout(stop,5000)
+ }catch(e){done(e.name==='NotAllowedError'?micErrors['not-allowed']:micErrors['audio-capture'])}
 }
 function fly(){if(flying&&!fits(p.x,p.y,p.z))return msg('Вийди з блока перед приземленням')
  flying=!flying;vy=0;msg(flying?'Огляд • пробіл вгору / C вниз':'Ходьба')}
