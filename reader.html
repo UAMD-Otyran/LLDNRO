@@ -44,7 +44,7 @@ function updateVoiceHint(){
   showVoicePrivacy();
   if(!speechAvailable) setVoiceInfo('Озвучка недоступна в этом браузере. Обычное чтение работает.');
   else if(!voice.checked) setVoiceInfo('Озвучка выключена.');
-  else setVoiceInfo('Целевая скорость приблизительная. Реальный темп зависит от голоса и браузера; возможен предел скорости. Озвучка использует голосовой движок браузера.');
+  else setVoiceInfo('Темп голоса приблизительный: 180 слов/мин при rate 1, максимум настройки rate 4 (условно 720 слов/мин); реальный темп зависит от голоса и браузера. Озвучка использует голосовой движок браузера.');
 }
 function stopSpeech(){
   ++speechToken;
@@ -52,6 +52,11 @@ function stopSpeech(){
   if(activeSpeech){activeSpeech=null;try{synth.cancel();}catch{}}
 }
 function useVoice(){return speechAvailable && voice.checked;}
+function voiceRate(){return Math.max(.3,Math.min(4,Number(speed.value)/180));}
+function showRate(){
+  const requested=Number(speed.value), nominal=Math.round(180*voiceRate());
+  el('rate').textContent=useVoice() ? requested+' слов/мин (голос ≈ '+nominal+(nominal<requested?' — предел настройки':'')+')' : requested+' слов/мин';
+}
 function speechTick(){
   const start=index, run=speechToken;
   let end=start, chars=0;
@@ -70,7 +75,7 @@ function speechTick(){
   const selectedVoice=preferredVoice();if(selectedVoice)utterance.voice=selectedVoice;
   showVoicePrivacy();
   // 180 words/min approximates natural rate 1, not a calibration.
-  utterance.rate=Math.max(.3,Math.min(4,Number(speed.value)/180));
+  utterance.rate=voiceRate();
   utterance.pitch=1;
   activeSpeech=utterance;
   const current=()=>run===speechToken && activeSpeech===utterance && mode==='running' && useVoice();
@@ -167,10 +172,10 @@ play.onclick = ()=>{
 };
 el('reset').onclick = ()=>{index=0;status('ready');draw();};
 speed.oninput = ()=>{
-  el('rate').textContent = speed.value+' слов/мин';
+  showRate();
   if(mode === 'running') restartReading();
 };
-voice.onchange=()=>{updateVoiceHint();restartReading();};
+voice.onchange=()=>{showRate();updateVoiceHint();restartReading();};
 voiceLang.onchange=()=>{updateVoiceHint();restartReading();};
 source.oninput = ()=>{el('msg').textContent=''; loadText();};
 el('openFile').onclick = ()=>el('file').click();
